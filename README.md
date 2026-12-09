@@ -9,7 +9,7 @@ App tic-tac-toe viết bằng Flutter, làm theo quy trình Spec-Driven Developm
 .github/                   CI (ci.yml, lock-tests.yml), CODEOWNERS, mẫu PR
 docs/adr/                  ADR-0001 … ADR-0007
 specs/001-tic-tac-toe/     spec, plan, data-model, contracts/, checklist, tasks (+ tasks-guide), archive/
-lib/                       mã nguồn (= src/ trong tài liệu quy trình)        ← tạo ở T-002
+lib/                       mã nguồn (= src/ trong tài liệu quy trình)
 test/, integration_test/   test đã khoá (= tests/ trong tài liệu quy trình)  ← bước 7
 ```
 
