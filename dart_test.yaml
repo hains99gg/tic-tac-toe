@@ -1,0 +1,8 @@
+# Tag cho các nhóm test đặc biệt (plan §7).
+# CI chạy: flutter test --exclude-tags server,perf
+tags:
+  # Test gọi Supabase project ttt-test thật; cần env.test.json, chạy tay.
+  server:
+    timeout: 2x
+  # Test đo hiệu năng; chỉ tính kết quả trên máy ảo chuẩn (Mac).
+  perf:
