@@ -1,0 +1,34 @@
+# Chặn PR của bước Implement (nhánh impl/*) nếu có sửa test đã khoá.
+# Với Flutter, test nằm ở test/ và integration_test/ (ADR-0006).
+# Job luôn chạy (để đặt được làm "required check"); chỉ kiểm tra khi nhánh là impl/*.
+name: lock-tests
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  check-locked-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Kiểm tra test/ và integration_test/ không bị sửa
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          case "$HEAD_REF" in
+            impl/*) ;;
+            *) echo "Nhánh $HEAD_REF không phải impl/*: bỏ qua."; exit 0 ;;
+          esac
+          CHANGED=$(git diff --name-only "origin/${BASE_REF}...HEAD" -- test/ integration_test/)
+          if [ -n "$CHANGED" ]; then
+            echo "::error::Bước Implement không được sửa test đã khoá:"
+            echo "$CHANGED"
+            echo "Nếu test sai, ghi vào mục 'Nghi vấn về test' trong specs/001-tic-tac-toe/tasks.md và để QA sửa ở nhánh test/*."
+            exit 1
+          fi
+          echo "OK: test/ và integration_test/ không bị thay đổi."

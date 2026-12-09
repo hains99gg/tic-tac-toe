@@ -1,0 +1,52 @@
+# Chạy phân tích code và test (trừ test cần Supabase thật và test hiệu năng) cho mọi PR vào main.
+# Trước khi có app Flutter (chưa có pubspec.yaml), job tự bỏ qua và báo xanh.
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  analyze-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Có app Flutter chưa?
+        id: app
+        run: |
+          if [ -f pubspec.yaml ]; then echo "exists=true" >> "$GITHUB_OUTPUT"; else echo "exists=false" >> "$GITHUB_OUTPUT"; echo "Chưa có pubspec.yaml: bỏ qua."; fi
+
+      - name: Đọc phiên bản Flutter từ .fvmrc
+        id: ver
+        if: steps.app.outputs.exists == 'true'
+        run: |
+          V=$(jq -r '.flutter // empty' .fvmrc 2>/dev/null || true)
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "Flutter: ${V:-stable mới nhất}"
+
+      - uses: subosito/flutter-action@v2
+        if: steps.app.outputs.exists == 'true'
+        with:
+          channel: stable
+          flutter-version: ${{ steps.ver.outputs.version }}
+          cache: true
+
+      - name: flutter pub get
+        if: steps.app.outputs.exists == 'true'
+        run: flutter pub get
+
+      - name: flutter analyze
+        if: steps.app.outputs.exists == 'true'
+        run: flutter analyze
+
+      - name: flutter test
+        if: steps.app.outputs.exists == 'true'
+        run: |
+          if [ -d test ] && [ -n "$(find test -name '*_test.dart' -print -quit)" ]; then
+            flutter test --exclude-tags server,perf
+          else
+            echo "Chưa có test nào trong test/: bỏ qua."
+          fi
