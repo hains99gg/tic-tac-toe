@@ -232,6 +232,10 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
    - Lưu ý: GitHub không cho tự approve PR của chính mình, nên **không** bật "Require approvals"; "Mon duyệt" = Mon xem diff rồi tự merge.
    - Hệ quả cho repo public: mọi thứ trong repo ai cũng đọc được. `env*.json` (URL, anon key, `service_role` của `ttt-test`) **tuyệt đối không commit** (đã có trong `.gitignore`, T-002).
    - Chỗ cần cập nhật chữ khi đưa vào repo (T-004): plan §3.11 và ADR-0005 đang ghi "GitHub private".
+2. **Thêm package `material_ui` (phát hiện ở T-006, T-007).** Từ Flutter 3.47, `package:flutter/material.dart` bị đánh dấu deprecated; Flutter khuyên dùng package chính thức `material_ui` ([hướng dẫn](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui)). Package này chưa có trong plan §4.
+   - **Mon đồng ý hướng đề xuất (2026-12-09):** thêm `material_ui` vào plan §4 và chuyển import trước `P1-B7`, để test phase 1 dùng widget Material từ package mới (chạy `dart fix --apply --code=migrate_design_widgets`).
+   - Tạm thời: `lib/app/app.dart` có `// ignore_for_file: deprecated_member_use` để `flutter analyze` trong CI không đỏ; bỏ dòng này khi chuyển.
+   - Bước 6 Analyze ghi vào `analysis.md` và cập nhật plan §4.
 
 ## Nghi vấn về test
 
