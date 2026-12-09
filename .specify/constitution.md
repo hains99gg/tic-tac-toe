@@ -1,5 +1,5 @@
 ---
-version: 0.2
+version: 0.3
 owner: Mon (Tech lead)
 updated: 2026-12-09
 ---
@@ -22,7 +22,7 @@ updated: 2026-12-09
 
 - Đơn giản trước, phức tạp khi có bằng chứng. Mọi đề xuất phức tạp hơn mặc định phải nêu lý do bằng số liệu hoặc yêu cầu cụ thể.
 - Mặc định: **modular monolith**, chia module theo nghiệp vụ, module không truy cập trực tiếp dữ liệu của module khác.
-- Database mặc định: <PostgreSQL>.
+- Database mặc định: Supabase (PostgreSQL), xem ADR-0003.
 - Mọi quyết định kiến trúc quan trọng phải có ADR trong `docs/adr/`.
 
 ## 3. Công nghệ
@@ -50,7 +50,7 @@ updated: 2026-12-09
 ## 6. Kiểm thử
 
 - Mỗi acceptance criteria trong spec phải có ít nhất một test.
-- Test đặt tên theo mã yêu cầu, ví dụ `test_FR_001_...`.
+- Test đặt tên theo mã yêu cầu, dạng `test_FR_xxx_ACy_...`, ví dụ `test_FR_001_AC2_...` (giống plan, NFR-008).
 - Đường dẫn test: `test/` và `integration_test/` (ADR-0006).
 - Test ở bước 7 sau khi QA duyệt thì **khóa**: bước Implement không được sửa.
 
@@ -67,3 +67,4 @@ updated: 2026-12-09
 |---|---|---|---|
 | 0.1 | <YYYY-MM-DD> | Khởi tạo | |
 | 0.2 | 2026-12-09 | Điền §1 (quy mô, đặc thù), §3 (ngôn ngữ, thư viện được phép), §4 (chuẩn code), thêm đường dẫn test ở §6, điền `owner`, `updated` | Q2 của `specs/001-tic-tac-toe/analysis.md`: chép đề xuất ở plan §9 để bước 8 Implement có chuẩn code |
+| 0.3 | 2026-12-09 | §2 database = Supabase (PostgreSQL); §6 tên test thêm mã AC (`test_FR_xxx_ACy_...`) | Mon duyệt 2026-12-09: bỏ placeholder ở §2, thống nhất tên test với plan trước bước 7 |
