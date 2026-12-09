@@ -1,6 +1,6 @@
 ---
 feature: 001-tic-tac-toe
-spec_version: spec.md v1.2 (approved bởi Mon (PO), 2026-12-08)
+spec_version: spec.md v1.3 (approved bởi Mon (PO), 2026-12-09; v1.3 chỉ đổi NFR-001 iOS 13 → 15)
 status: approved         # draft | approved
 approved_by: Mon (Tech lead)
 date: 2026-12-08
@@ -403,7 +403,7 @@ Constitution v0.1 còn trống mục 3 và 4. Đề xuất (ngoài phạm vi pla
 | FR-013 | `AppSettings.soundOn` + `shared_preferences`; service đọc công tắc mỗi lần phát |
 | FR-014 | 3.7 `themeMode` + `ThemePreference`; kiểm tra tương phản |
 | FR-015 | Màn Cài đặt 3 mục, mở bằng `push` từ màn chính và màn ván, không dừng heartbeat (AC2); tên chỉ gửi lúc tạo/vào phòng (AC3) |
-| NFR-001 | Flutter iOS + Android; Android `minSdk` 26, iOS deployment target 13 |
+| NFR-001 | Flutter iOS + Android; Android `minSdk` 26, iOS deployment target 15 (spec v1.3) |
 | NFR-002 | Offline không phụ thuộc module `online`; Supabase khởi tạo lười |
 | NFR-003 | Supabase Free (không thêm dịch vụ cho heartbeat), GitHub public + Actions free, âm thanh CC0, FVM |
 | NFR-004 | `env.json` trong `.gitignore`, `--dart-define-from-file`; `service_role` chỉ của project test, chỉ trong `env.test.json` |
@@ -422,3 +422,4 @@ Constitution v0.1 còn trống mục 3 và 4. Đề xuất (ngoài phạm vi pla
 | 2026-12-08 | v1.2 | Đồng bộ nhẹ spec v1.2, **không đổi thiết kế, không thêm dependency/ADR**. Bỏ mục 9 "Điểm spec chưa nói rõ" (6 điểm đã được spec v1.2 chốt đúng theo đề xuất: D1 → FR-008 AC9, D2 → FR-010 AC6–AC7, D3 → FR-008 AC8, D4 → FR-012 AC5, D5 → FR-010 AC6, D6 → mục 6); đánh số lại mục 10–12 thành 9–11. Sửa chỗ tham chiếu §9 trong 3.3a, Rủi ro, Phản biện 3 và 7. 3.6 ghi rõ âm thanh khi rời phòng (D8, E4: FR-012 AC3–AC4) và hòa 0,8–1,2 s. Truy vết bổ sung FR-001 AC3 (E1), FR-009 AC5 (E5), FR-010 AC1 (D7, E2, E3), AC6, FR-012. Bản v1.1 lưu ở `archive/plan-v1.1/` | **Mon (Tech lead) approved 2026-12-08** |
 | 2026-12-09 | v1.2 | Sửa chữ, không đổi thiết kế: G1–G3 của checklist lần 3 (cây thư mục ADR-0001 … 0007, nhắc thêm `archive/plan-v1.1/`, ADR-0007 ghi spec v1.2) và repo GitHub đổi sang **public** (Mon chọn 2026-12-09, xem ADR-0005, tasks.md Đề xuất 1) | Mon (Tech lead) quyết định đổi public; sửa chữ đi cùng PR tạo repo |
 | 2026-12-09 | v1.2 | §4 thêm `material_ui` (Flutter 3.50 deprecate `package:flutter/material.dart`) và ghi rõ không dùng `cupertino_icons`. Không đổi thiết kế. Các điểm plan khác do bước 6 phát hiện để ở `analysis.md`, chưa sửa | Mon (Tech lead) duyệt thêm package 2026-12-09 (tasks.md Đề xuất 2) |
+| 2026-12-09 | v1.3 | §10 NFR-001: iOS deployment target 13 → 15 theo spec v1.3 (Q1 của `analysis.md`). Không đổi thiết kế | Mon (PO, Tech lead) chọn 2026-12-09 |

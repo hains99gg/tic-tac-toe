@@ -2,8 +2,8 @@
 feature: 001-tic-tac-toe
 status: approved              # draft | clarifying | approved
 approved_by: Mon (PO)
-date: 2026-12-08
-version: 1.2
+date: 2026-12-09
+version: 1.3
 ---
 
 # Spec: App Tic-tac-toe (iOS + Android)
@@ -221,7 +221,7 @@ Không có chức năng vào lại phòng: đã rời phòng (theo bất kỳ c�
 
 | Mã | Yêu cầu |
 |---|---|
-| NFR-001 | Chạy được trên iOS Simulator và Android Emulator; thiết bị thật tối thiểu Android 8.0 (API 26), iOS 13 |
+| NFR-001 | Chạy được trên iOS Simulator và Android Emulator; thiết bị thật tối thiểu Android 8.0 (API 26), iOS 15 |
 | NFR-002 | Chế độ đấu máy và 2 người cùng máy hoạt động hoàn toàn không cần mạng |
 | NFR-003 | Chi phí hạ tầng = 0đ, chỉ dùng công cụ/dịch vụ miễn phí |
 | NFR-004 | Không commit secret; cấu hình backend lấy từ file môi trường không đưa lên git |
@@ -295,6 +295,9 @@ Không có chức năng vào lại phòng: đã rời phòng (theo bất kỳ c�
 - **H:** D8 Âm thanh thua khi rời phòng? → **Đ:** Đầu hàng → âm thua; rời bằng nút/quay lại khi đang chơi → âm thua rồi về màn chính; bị tính rời do mất kết nối → không phát âm, chỉ hiện thông báo FR-010 AC8 (ảnh hưởng: FR-012 AC4)
 - **H:** E1–E5 trường hợp biên? → **Đ:** Đồng ý cả nhóm theo đề xuất mặc định. Ghi vào thân spec: E1 (chủ phòng quay lại ở màn chờ: hỏi xác nhận, phòng bị xoá, không tính thắng thua) → FR-001 AC3, thuật ngữ "Rời phòng"; E2 (đối thủ offline mà đến lượt mình: vẫn đặt quân được) → FR-010 AC1; E3 (trạng thái offline vẫn hiện khi ván đã kết thúc, quá 60 s chuyển sang "Đối thủ đã rời phòng") → FR-010 AC1; E4 (thắng vì đối thủ rời vẫn có âm thắng) → FR-012 AC3; E5 (nước tới server nhưng mất phản hồi: báo lỗi, bàn tải lại theo server) → FR-009 AC5
 
+### 2026-12-09 (v1.3, sau bước 6 Analyze)
+- **H:** Q1 của `analysis.md`: Flutter 3.50.2 (bản dự án ghim) tạo project với iOS deployment target 15.0, spec ghi iOS 13. Giữ 13 hay đổi? → **Đ:** Đổi lên **iOS 15** (Mon chọn 2026-12-09; app không lên store, chỉ chạy Simulator và máy của Mon). Thay câu trả lời Q9 phần iOS (ảnh hưởng: NFR-001)
+
 ## Lịch sử thay đổi
 
 | Version | Ngày | Thay đổi |
@@ -306,3 +309,4 @@ Không có chức năng vào lại phòng: đã rời phòng (theo bất kỳ c�
 | 1.0 | 2026-12-08 | **Mon (PO) duyệt — spec khoá.** Mọi thay đổi sau này phải quay lại bước 2 và ghi vào bảng này. Bản lưu: `archive/spec-v1.0.md` |
 | 1.1 | 2026-12-08 | Bước 2 Clarify lần 2, theo checklist bước 4 (`result: fail`) và câu trả lời C1–C10, B1–B16 của Mon (QA). **Thay đổi lớn:** bỏ vào lại phòng (FR-010 AC2); mất kết nối/ở nền/tắt app quá 60 giây = rời phòng = thua (FR-010 AC6–AC8); trạng thái offline hiện trong ≤ 15 giây (FR-010 AC1). Thêm thuật ngữ Mất kết nối, Rời phòng, Máy ảo chuẩn, Mạng chuẩn; chốt chữ thông báo (FR-004 AC1, FR-008 AC3, AC6); định nghĩa cách đo AI vô hạn (FR-007 AC3–AC6, AC8 mới); ngoại lệ kiểm tra tay âm thanh (NFR-008, FR-012); thêm AC: FR-003 AC9, FR-004 AC5–AC6, FR-008 AC9–AC10, FR-010 AC7–AC8, FR-011 AC4, FR-012 AC9, FR-015 AC3; thêm NFR-009 (chỉ màn dọc); mục 6 thêm 3 dòng; sửa thứ tự dòng 0.4/1.0 trong bảng này. **Mon (PO) duyệt v1.1 ngày 2026-12-08** (kể cả 4 điểm suy ra ở mục 8) |
 | 1.2 | 2026-12-08 | Bước 2 Clarify lần 3, theo checklist bước 4 lần 2 (`result: fail` nhỏ: S2, S3, S5) và câu trả lời D1–D8, E1–E5 của Mon (QA). **Chỉ thêm câu làm rõ, không đổi thiết kế, không thêm/bỏ AC:** chữ thông báo khi còn ở phòng cũ (FR-008 AC9); sai số mốc 60 giây, áp dụng cả màn chờ và cuộc gọi (§1.1, FR-010 AC6, AC7); ngưỡng tự ẩn "Đối thủ đang offline" và hành vi khi đối thủ offline (FR-010 AC1); server đếm tên gần đúng (FR-008 AC8); âm hòa 0,8–1,2 giây (FR-012 AC5); âm thắng/thua khi rời phòng (FR-012 AC3, AC4); xác nhận khi rời màn chờ (FR-001 AC3); nước đi mất phản hồi (FR-009 AC5); mục 6 thêm 1 dòng. Bản lưu v1.1: `archive/spec-v1.1.md`. **Mon (PO) duyệt v1.2 ngày 2026-12-08** |
+| 1.3 | 2026-12-09 | Theo bước 6 Analyze (Q1): NFR-001 đổi iOS tối thiểu từ 13 lên **15** cho khớp Flutter 3.50.2. Không đổi gì khác. Bản lưu v1.2: `archive/spec-v1.2.md`. **Mon (PO) duyệt ngày 2026-12-09** |

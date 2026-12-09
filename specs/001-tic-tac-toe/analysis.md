@@ -14,7 +14,7 @@ inputs: constitution v0.1, spec.md v1.2, plan.md v1.2 (+ data-model.md, contract
 ## Tóm tắt
 
 - **15/15 FR và 9/9 NFR đều có phần plan và có task.** Không có task "mồ côi".
-- **1 vấn đề nghiêm trọng cần Mon quyết trước T-009 tối nay:** phiên bản iOS tối thiểu (Q1).
+- **1 vấn đề nghiêm trọng:** phiên bản iOS tối thiểu (Q1). Mon chọn iOS 15 ngày 2026-12-09, đã sửa spec v1.3.
 - **7 vấn đề trung bình:** 6 cái đã sửa trong PR này; 1 cái ở constitution chờ Mon (Q2).
 - **5 vấn đề nhẹ:** 3 cái đã sửa, 2 chữ cũ trong plan chờ Mon.
 - Đề xuất 2 (`material_ui`): đã thêm vào plan §4 và làm luôn T-010 (chuyển import, bỏ `cupertino_icons`).
@@ -40,7 +40,7 @@ inputs: constitution v0.1, spec.md v1.2, plan.md v1.2 (+ data-model.md, contract
 | FR-013 Bật/tắt âm thanh | §3.6, `AppSettings.soundOn` | T-201, T-203, T-205 | 2 |
 | FR-014 Sáng/tối | §3.7 `themeMode`, tương phản | T-201, T-202, T-208 | 2 |
 | FR-015 Màn Cài đặt | §3.7 `Navigator.push`; tên chỉ gửi lúc tạo/vào phòng | T-203, T-521 | 2, 5 |
-| NFR-001 iOS/Android, API 26, iOS 13 | §10 (`minSdk` 26, iOS 13) | T-001, T-007 – T-009, T-111, T-307, T-416 | 1 (**xem Q1**) |
+| NFR-001 iOS/Android, API 26, iOS 15 (spec v1.3) | §10 (`minSdk` 26, iOS 15) | T-001, T-007 – T-009, T-111, T-307, T-416 | 1 (**xem Q1**) |
 | NFR-002 Offline không cần mạng | §3.8 Supabase khởi tạo lười | T-110, T-307, T-514 | 3 |
 | NFR-003 Chi phí 0đ | §2, §8.1 | T-001, T-501 | — (không có AC đo được) |
 | NFR-004 Không commit secret | §3.8 | T-002, T-006, T-501, T-514, T-522 | 5 |
@@ -58,7 +58,7 @@ inputs: constitution v0.1, spec.md v1.2, plan.md v1.2 (+ data-model.md, contract
 
 | Mã | Loại | Mô tả | Mức độ | Đề xuất |
 |---|---|---|---|---|
-| Q1 | Plan lệch spec / lệch thực tế công cụ | Spec NFR-001 và plan §10 ghi **iOS 13**, T-009 ghi "deployment target 13". Nhưng `flutter create` của Flutter 3.50.2 (bản đang ghim) đã đặt sẵn `IPHONEOS_DEPLOYMENT_TARGET = 15.0` trong `ios/Runner.xcodeproj` (commit T-002). Template Flutter thường đặt đúng mức tối thiểu mà Flutter hỗ trợ, nên hạ xuống 13 nhiều khả năng không build được. Nếu bước 7 viết test "iOS 13" theo spec thì test sẽ đỏ mãi. | **Nghiêm trọng** (chặn T-009 tối nay và test NFR-001 ở `P1-B7`) | **Khuyên:** sửa spec NFR-001 và plan §10 thành **iOS 15** (spec v1.3, chỉ đổi 1 con số). App không lên store, chỉ chạy Simulator và máy của Mon, nên không mất gì. T-009 tạm giữ 15.0 trong lúc chờ (đã ghi vào task). Tối nay trên Mac có thể kiểm tra thêm: đổi thử về 13 rồi `flutter build ios --simulator`; nếu lỗi thì chắc chắn phải là 15. |
+| Q1 ✓ | Plan lệch spec / lệch thực tế công cụ | Spec NFR-001 và plan §10 ghi **iOS 13**, T-009 ghi "deployment target 13". Nhưng `flutter create` của Flutter 3.50.2 (bản đang ghim) đã đặt sẵn `IPHONEOS_DEPLOYMENT_TARGET = 15.0` trong `ios/Runner.xcodeproj` (commit T-002). Template Flutter thường đặt đúng mức tối thiểu mà Flutter hỗ trợ, nên hạ xuống 13 nhiều khả năng không build được. Nếu bước 7 viết test "iOS 13" theo spec thì test sẽ đỏ mãi. | **Nghiêm trọng** (chặn T-009 tối nay và test NFR-001 ở `P1-B7`) | **Khuyên:** sửa spec NFR-001 và plan §10 thành **iOS 15** (spec v1.3, chỉ đổi 1 con số). App không lên store, chỉ chạy Simulator và máy của Mon, nên không mất gì. T-009 tạm giữ 15.0 trong lúc chờ (đã ghi vào task). Tối nay trên Mac có thể kiểm tra thêm: đổi thử về 13 rồi `flutter build ios --simulator`; nếu lỗi thì chắc chắn phải là 15. |
 | Q2 | Vi phạm constitution (thiếu nội dung) | Constitution v0.1 còn trống: §1 quy mô và đặc thù, §3 ngôn ngữ và thư viện được phép, §4 chuẩn code (lint, đặt tên, xử lý lỗi, logging), `owner`, `updated`. Bước 8 Implement đọc constitution để biết chuẩn code, nên hiện bước 8 không có quy ước nào để theo. Plan §9 đã soạn sẵn nội dung đề xuất. | Trung bình | Mon (Tech lead) chép plan §9 vào constitution, tăng lên v0.2, trước `P1-B7`. Có thể giao cho 1 thread làm PR nhỏ. |
 | Q3 | Mâu thuẫn thuật ngữ (plan) | Plan §3.10 (dòng "Online phía app") và §10 (FR-010) gọi `leftByTimeout` như một trạng thái của controller. Trong contracts và data-model, `leftByTimeout` là **mã lỗi** `AppError`, còn **cờ trạng thái** là `OnlineGameView.exitedByTimeout`. Bước 7 không đọc plan nên test không bị ảnh hưởng, nhưng người đọc plan dễ nhầm. | Nhẹ | Lần sửa plan sau: đổi 2 chỗ đó thành "`AppError(leftByTimeout)` → `exitedByTimeout`". |
 | Q4 | Chữ cũ (plan) | Plan dòng 14 và bảng file đi kèm (dòng 26) trỏ tới `sdd-plan/adr/` và link `adr/`; trong repo ADR nằm ở `docs/adr/`, link `adr/` bị gãy. | Nhẹ | Lần sửa plan sau: đổi link thành `../../docs/adr/`, bỏ câu về `sdd-plan/adr/`. |
@@ -89,7 +89,7 @@ inputs: constitution v0.1, spec.md v1.2, plan.md v1.2 (+ data-model.md, contract
 
 **result: issues.** Không có lỗ hổng truy vết; các lỗi ở `tasks.md` đã sửa. Trước khi sang bước 7 (`P1-B7`), Mon cần:
 
-1. **Quyết Q1** (iOS 13 hay 15): nên quyết trước T-009 tối nay. Khuyên chọn 15 và sửa spec NFR-001 + plan §10.
+1. ✓ **Q1 đã quyết (Mon, 2026-12-09): iOS 15.** Đã sửa trong PR này: spec v1.3 NFR-001, plan §10, T-009, bảng AC phase 1.
 2. **Q2**: điền constitution từ plan §9 (v0.2).
 3. Merge PR này (gồm T-010). Q3, Q4 là chữ cũ, gộp vào lần sửa plan tới.
 
@@ -100,3 +100,4 @@ Sau 3 việc trên thì sang bước 7 phase 1 được, không cần chạy l�
 | Ngày | Thay đổi |
 |---|---|
 | 2026-12-09 | Bản đầu. Sửa `tasks.md` (S2 – S9, thêm T-010), plan §4 thêm `material_ui`, làm T-010 |
+| 2026-12-09 | Q1 đã quyết: iOS 15 (spec v1.3, plan §10, T-009) |

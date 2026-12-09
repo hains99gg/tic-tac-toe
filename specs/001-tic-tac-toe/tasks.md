@@ -1,7 +1,7 @@
 ---
 feature: 001-tic-tac-toe
 plan_version: plan.md approved bởi Mon (Tech lead) 2026-12-08 (đồng bộ spec v1.2), kèm data-model.md, contracts/ cùng ngày
-spec_version: spec.md v1.2 (approved 2026-12-08)
+spec_version: spec.md v1.3 (approved 2026-12-09; chỉ đổi NFR-001 iOS → 15)
 status: đã rà ở bước 6 Analyze (xem analysis.md), chờ Mon xem
 updated: 2026-12-09
 previous: archive/tasks-draft-v0.4.md (bản nháp sớm, không còn hiệu lực)
@@ -49,7 +49,7 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 
 | Phase | Viết test cho | Fixtures |
 |---|---|---|
-| 1 | FR-001 AC1, AC2 (phần đấu máy và 2 người: có đủ 2 lựa chọn 3×3 / Vô hạn và vào được ván **3×3**; vào ván Vô hạn test ở phase 4), AC3 (phần offline); FR-002 AC1–AC6; FR-004 AC1 (2 người cùng máy), AC2–AC4, AC6; FR-005 AC1–AC2; NFR-006; NFR-009; NFR-001 (minSdk 26, iOS 13) | `win_cases.json` phần 3×3 |
+| 1 | FR-001 AC1, AC2 (phần đấu máy và 2 người: có đủ 2 lựa chọn 3×3 / Vô hạn và vào được ván **3×3**; vào ván Vô hạn test ở phase 4), AC3 (phần offline); FR-002 AC1–AC6; FR-004 AC1 (2 người cùng máy), AC2–AC4, AC6; FR-005 AC1–AC2; NFR-006; NFR-009; NFR-001 (minSdk 26, iOS 15) | `win_cases.json` phần 3×3 |
 | 2 | FR-012 AC1–AC9 (phần chung và 2 người cùng máy; `outcomeSound` thuần cho mọi chế độ); FR-013 AC1–AC3; FR-014 AC1–AC4; FR-015 AC1, AC2 (từ màn chính và ván offline) | — |
 | 3 | FR-006 AC1–AC6; FR-004 AC1 (đấu máy), AC2 (giữ mức và bên đi trước), AC5; FR-012 AC1 (quân của máy), AC3–AC5 (đấu máy), AC9 (nước cuối của máy); NFR-002 | — |
 | 4 | FR-003 AC1–AC9; FR-007 AC1–AC8; NFR-005; FR-001 AC2 (chọn Vô hạn → vào ván vô hạn); FR-004 AC1 (tô đường thắng trên bàn vô hạn), AC2 trên bàn vô hạn; FR-005 AC1 trên bàn vô hạn | `win_cases.json` phần vô hạn, `infinite_puzzles.json`, `ai_config.json` |
@@ -67,7 +67,7 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 | T-006 | Khung thư mục: `lib/app/`, `lib/modules/{game_core,ai,settings,sound,board_ui,local_play,online}/` mỗi module 1 file export; `main.dart` có `ProviderScope`; `test/fixtures/`, `test/server/`, `integration_test/`, `assets/sounds/`, `supabase/migrations/`, `supabase/rollback/`, `env.example.json` giá trị giả | NFR-006, NFR-004 | T-003 | 🪟 | [x] |
 | T-007 | Khoá màn dọc phía Android: `SystemChrome.setPreferredOrientations([portraitUp])` trong `main()`, `android:screenOrientation="portrait"`; `minSdk` 26 | NFR-009, NFR-001 | T-006 | 🪟 | [x] |
 | T-008 | Mac: cài FVM + cùng phiên bản Flutter, Xcode, CocoaPods, iOS Simulator; tạo **máy ảo chuẩn** Pixel 6, API 34, 4 GB RAM, tăng tốc phần cứng | NFR-001, NFR-005 | — (∥ T-001…T-007) | 🍎 | [ ] |
-| T-009 | Clone repo trên Mac; `Info.plist` chỉ portrait (iPhone + iPad) + `UIRequiresFullScreen`; iOS deployment target theo NFR-001 (**chờ Mon quyết**, analysis.md Q1: `flutter create` 3.50.2 đã đặt sẵn 15.0, spec ghi 13; trong lúc chờ giữ 15.0); chạy app trống trên iOS Simulator và máy ảo chuẩn; commit `ios/Podfile.lock` | NFR-009, NFR-001 | T-007, T-008 | 🍎 | [ ] |
+| T-009 | Clone repo trên Mac; `Info.plist` chỉ portrait (iPhone + iPad) + `UIRequiresFullScreen`; iOS deployment target **15.0** (spec v1.3 NFR-001; `flutter create` đã đặt sẵn, chỉ cần kiểm tra lại); chạy app trống trên iOS Simulator và máy ảo chuẩn; commit `ios/Podfile.lock` | NFR-009, NFR-001 | T-007, T-008 | 🍎 | [ ] |
 | T-010 | Chuyển sang `material_ui` (Đề xuất 2): `import 'package:material_ui/material_ui.dart'` thay `package:flutter/material.dart` (hoặc chạy `dart fix --apply --code=migrate_design_widgets`), bỏ dòng `ignore_for_file: deprecated_member_use`; bỏ `cupertino_icons` mà `flutter create` tự thêm nhưng chưa được duyệt ở plan §4 và chưa dùng | NFR-008 (constitution §3) | T-006 | 🪟🍎 | [x] |
 
 ## Phase 1 — Luật 3×3, màn chính, 2 người cùng máy (ngày 2)
