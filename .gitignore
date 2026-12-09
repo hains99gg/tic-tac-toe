@@ -3,8 +3,7 @@ env*.json
 !env.example.json
 
 # --- FVM ---
-.fvm/flutter_sdk
-.fvm/versions
+.fvm/
 
 # --- Flutter / Dart ---
 .dart_tool/
