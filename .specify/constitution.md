@@ -1,7 +1,7 @@
 ---
-version: 0.1
-owner: <Tech lead>
-updated: <YYYY-MM-DD>
+version: 0.2
+owner: Mon (Tech lead)
+updated: 2026-12-09
 ---
 
 # Constitution — Luật chung của dự án
@@ -11,12 +11,12 @@ updated: <YYYY-MM-DD>
 
 ## 1. Bối cảnh dự án
 
-- **Mục tiêu sản phẩm:** app Game tic-tac-toe hoàn chỉnh chạy được trên nên tảng ios và android
+- **Mục tiêu sản phẩm:** app Game tic-tac-toe hoàn chỉnh chạy được trên nền tảng ios và android
 - **Đội:** 1 người
 - **Thời hạn bản đầu tiên:** 3 ngày
-- **Quy mô dự kiến năm đầu:** 
+- **Quy mô dự kiến năm đầu:** 1–2 người dùng thử
 - **Ngân sách hạ tầng:** free/ 0đ
-- **Đặc thù nghiệp vụ:** <realtime / tài chính / dữ liệu nhạy cảm / đa tenant / không có>
+- **Đặc thù nghiệp vụ:** realtime (chế độ online)
 
 ## 2. Nguyên tắc kiến trúc
 
@@ -27,16 +27,19 @@ updated: <YYYY-MM-DD>
 
 ## 3. Công nghệ
 
-- Ngôn ngữ / framework: <...>
-- Thư viện được phép dùng: <...>
+- Ngôn ngữ / framework: Dart / Flutter bản stable, khoá phiên bản bằng FVM (file `.fvmrc`).
+- Thư viện được phép dùng: đúng bảng mục 4 "Dependency mới" trong `plan.md` của feature (hiện là `specs/001-tic-tac-toe/plan.md`). Bảng đó là nguồn chính; danh sách dưới đây chỉ để tra nhanh, theo plan ngày 2026-12-09:
+  - App: `flutter_riverpod`, `shared_preferences`, `audioplayers`, `supabase_flutter`, `material_ui`.
+  - Dev: `mocktail`, `flutter_lints`, `flutter_test`, `integration_test`.
+  - Không dùng: xem dòng "Không dùng" ở mục 4 của plan (ví dụ `cupertino_icons`).
 - **Không thêm dependency mới** khi chưa được Tech lead duyệt trong `plan.md`.
 
 ## 4. Chuẩn code
 
-- Định dạng / lint: <công cụ, cấu hình>
-- Đặt tên: <quy ước>
-- Xử lý lỗi: <quy ước>
-- Logging: <quy ước, không log dữ liệu nhạy cảm>
+- Định dạng / lint: `dart format` + `flutter_lints` (cấu hình trong `analysis_options.yaml`). `flutter analyze` và `flutter test` phải xanh trước khi push.
+- Đặt tên: tên file `snake_case.dart`, class `PascalCase`, hàm/biến `camelCase`.
+- Xử lý lỗi: lỗi online đổi thành `AppError` có mã, theo `contracts/online-rpc.md`.
+- Logging: log bằng `dart:developer`. Không log anon key; user id chỉ log 6 ký tự đầu.
 
 ## 5. Bảo mật và dữ liệu
 
@@ -48,6 +51,7 @@ updated: <YYYY-MM-DD>
 
 - Mỗi acceptance criteria trong spec phải có ít nhất một test.
 - Test đặt tên theo mã yêu cầu, ví dụ `test_FR_001_...`.
+- Đường dẫn test: `test/` và `integration_test/` (ADR-0006).
 - Test ở bước 7 sau khi QA duyệt thì **khóa**: bước Implement không được sửa.
 
 ## 7. Quy tắc làm việc cho AI
@@ -62,3 +66,4 @@ updated: <YYYY-MM-DD>
 | Version | Ngày | Thay đổi | Lý do |
 |---|---|---|---|
 | 0.1 | <YYYY-MM-DD> | Khởi tạo | |
+| 0.2 | 2026-12-09 | Điền §1 (quy mô, đặc thù), §3 (ngôn ngữ, thư viện được phép), §4 (chuẩn code), thêm đường dẫn test ở §6, điền `owner`, `updated` | Q2 của `specs/001-tic-tac-toe/analysis.md`: chép đề xuất ở plan §9 để bước 8 Implement có chuẩn code |
