@@ -1,6 +1,6 @@
 ---
 feature: 001-tic-tac-toe
-spec_version: spec.md v1.2 (approved bởi Mon (PO), 2026-12-08)
+spec_version: spec.md v1.3 (approved bởi Mon (PO), 2026-12-09; v1.3 chỉ đổi NFR-001 iOS 13 → 15)
 status: approved         # draft | approved
 approved_by: Mon (Tech lead)
 date: 2026-12-08
@@ -287,7 +287,7 @@ sequenceDiagram
 
 ## 4. Dependency mới
 
-Mon đã duyệt 4 package app + 1 dev ở bước Clarify (Q10). Phiên bản dưới đây là ràng buộc tối thiểu (kiểm tra trên pub.dev ngày 2026-12-08); phiên bản thật chốt bằng `pubspec.lock` ở task tạo repo.
+Mon đã duyệt 4 package app + 1 dev ở bước Clarify (Q10), thêm `material_ui` ngày 2026-12-09. Phiên bản dưới đây là ràng buộc tối thiểu (kiểm tra trên pub.dev ngày 2026-12-08); phiên bản thật chốt bằng `pubspec.lock` ở task tạo repo.
 
 | Thư viện | Phiên bản | Lý do | Đã duyệt |
 |---|---|---|---|
@@ -295,15 +295,16 @@ Mon đã duyệt 4 package app + 1 dev ở bước Clarify (Q10). Phiên bản d
 | `shared_preferences` | ^2.5 | Lưu âm thanh, theme, tên hiển thị (FR-013 AC3, FR-014 AC3, FR-008 AC5) | [x] Q10 |
 | `audioplayers` | ^6.8 | Phát 4 âm thanh, `AudioPool`, audio context iOS `ambient` | [x] Q10 |
 | `supabase_flutter` | ^2.18 (dòng 2.x) | Auth ẩn danh, RPC, Realtime (không còn dùng Presence từ v1.1). **Chưa lên 3.0**: bản 3.0 mới ra tháng 11/2026 với nhiều thay đổi breaking (Realtime đổi sang Stream, `anonKey` → `publishableKey`), tài liệu và ví dụ còn ít. Xem lại khi có lý do | [x] Q10 |
+| `material_ui` | ^1.1 | Widget Material (`MaterialApp`, `Scaffold`, `Switch`, hộp thoại…). Package chính thức của nhóm Flutter, tách khỏi SDK; từ Flutter 3.50 `package:flutter/material.dart` bị deprecated ([hướng dẫn](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui)). Import `package:material_ui/material_ui.dart`. `cupertino_ui` chỉ có mặt như phụ thuộc gián tiếp, app không import | [x] Mon duyệt 2026-12-09 (tasks.md Đề xuất 2) |
 | `mocktail` (dev) | ^1.0 | Giả `OnlineRepository`, `SoundService` trong test | [x] Q10 |
 | `flutter_lints` (dev) | theo SDK | Lint; có sẵn khi `flutter create` | [x] Mon duyệt 2026-12-08 |
 | `flutter_test`, `integration_test` (dev) | theo SDK | Thuộc Flutter SDK, không phải package ngoài | [x] Mon duyệt 2026-12-08 |
 
 Công cụ (không phải package của app, đều miễn phí): FVM (khoá phiên bản Flutter), Supabase CLI qua `npx` (tuỳ chọn, có thể thay bằng SQL Editor trên dashboard), GitHub Actions cho CI.
 
-**Không thêm gì so với bản plan trước.** Đếm ký tự tên theo grapheme dùng `String.characters` từ `package:characters`, được `package:flutter/widgets.dart` export sẵn (đã kiểm tra mã nguồn Flutter ngày 2026-12-08); đọc độ dài WAV bằng Dart thuần; khoá màn dọc bằng `SystemChrome` của SDK; vòng đời app bằng `AppLifecycleListener` của SDK.
+**So với bản plan trước chỉ thêm `material_ui`** (Mon duyệt 2026-12-09, bước 6 Analyze). Đếm ký tự tên theo grapheme dùng `String.characters` từ `package:characters`, được `package:flutter/widgets.dart` export sẵn (đã kiểm tra mã nguồn Flutter ngày 2026-12-08); đọc độ dài WAV bằng Dart thuần; khoá màn dọc bằng `SystemChrome` của SDK; vòng đời app bằng `AppLifecycleListener` của SDK.
 
-**Không dùng:** package router, `connectivity_plus` (kiểm tra mạng bằng lời gọi thử tới Supabase có timeout), Flame/game engine, `fake_async` riêng (dùng đồng hồ giả của `flutter_test`), pgTAP (test server viết bằng Dart).
+**Không dùng:** `cupertino_icons` (`flutter create` tự thêm, app không dùng; bỏ ở T-010), package router, `connectivity_plus` (kiểm tra mạng bằng lời gọi thử tới Supabase có timeout), Flame/game engine, `fake_async` riêng (dùng đồng hồ giả của `flutter_test`), pgTAP (test server viết bằng Dart).
 
 ## 5. Rủi ro và cách xử lý
 
@@ -402,7 +403,7 @@ Constitution v0.1 còn trống mục 3 và 4. Đề xuất (ngoài phạm vi pla
 | FR-013 | `AppSettings.soundOn` + `shared_preferences`; service đọc công tắc mỗi lần phát |
 | FR-014 | 3.7 `themeMode` + `ThemePreference`; kiểm tra tương phản |
 | FR-015 | Màn Cài đặt 3 mục, mở bằng `push` từ màn chính và màn ván, không dừng heartbeat (AC2); tên chỉ gửi lúc tạo/vào phòng (AC3) |
-| NFR-001 | Flutter iOS + Android; Android `minSdk` 26, iOS deployment target 13 |
+| NFR-001 | Flutter iOS + Android; Android `minSdk` 26, iOS deployment target 15 (spec v1.3) |
 | NFR-002 | Offline không phụ thuộc module `online`; Supabase khởi tạo lười |
 | NFR-003 | Supabase Free (không thêm dịch vụ cho heartbeat), GitHub public + Actions free, âm thanh CC0, FVM |
 | NFR-004 | `env.json` trong `.gitignore`, `--dart-define-from-file`; `service_role` chỉ của project test, chỉ trong `env.test.json` |
@@ -420,3 +421,5 @@ Constitution v0.1 còn trống mục 3 và 4. Đề xuất (ngoài phạm vi pla
 | 2026-12-08 | v1.1 | Đồng bộ spec v1.1. **Online:** bỏ Realtime Presence và vào lại phòng; thêm heartbeat 4 s + bảng `player_presence`, server gỡ người im > 64 s trong mọi RPC + cron mỗi phút (mới §2.2, §3.3a, ADR-0007); `ALREADY_IN_ROOM` (FR-008 AC9); chuẩn hoá mã và đếm tên theo spec (FR-008 AC6, AC8); chữ lỗi theo spec; FR-011 AC4. **Offline/UI:** huỷ nước máy (FR-004 AC5), không lưu ván (AC6), chữ kết quả (AC1), Vào phòng không chọn bàn (FR-001 AC2), `PopScope` (AC3), biên cuộn + nút Về nước cuối (FR-003 AC8–AC9), AI vô hạn theo cách đo mới (FR-007 AC3–AC6, AC8), âm thanh nối tiếp + WAV (FR-012 AC9, AC3–AC5), tên không đổi trong phòng (FR-015 AC3), khoá màn dọc (NFR-009). Kiểm thử, rủi ro, migration, Phản biện, kịch bản, §9 (6 điểm mới), truy vết viết lại. ADR-0003, 0004 sửa nhẹ. Không thêm dependency | **Mon (Tech lead) approved 2026-12-08**; ADR-0007 accepted. 6 điểm §9 chuyển cho bước 4 |
 | 2026-12-08 | v1.2 | Đồng bộ nhẹ spec v1.2, **không đổi thiết kế, không thêm dependency/ADR**. Bỏ mục 9 "Điểm spec chưa nói rõ" (6 điểm đã được spec v1.2 chốt đúng theo đề xuất: D1 → FR-008 AC9, D2 → FR-010 AC6–AC7, D3 → FR-008 AC8, D4 → FR-012 AC5, D5 → FR-010 AC6, D6 → mục 6); đánh số lại mục 10–12 thành 9–11. Sửa chỗ tham chiếu §9 trong 3.3a, Rủi ro, Phản biện 3 và 7. 3.6 ghi rõ âm thanh khi rời phòng (D8, E4: FR-012 AC3–AC4) và hòa 0,8–1,2 s. Truy vết bổ sung FR-001 AC3 (E1), FR-009 AC5 (E5), FR-010 AC1 (D7, E2, E3), AC6, FR-012. Bản v1.1 lưu ở `archive/plan-v1.1/` | **Mon (Tech lead) approved 2026-12-08** |
 | 2026-12-09 | v1.2 | Sửa chữ, không đổi thiết kế: G1–G3 của checklist lần 3 (cây thư mục ADR-0001 … 0007, nhắc thêm `archive/plan-v1.1/`, ADR-0007 ghi spec v1.2) và repo GitHub đổi sang **public** (Mon chọn 2026-12-09, xem ADR-0005, tasks.md Đề xuất 1) | Mon (Tech lead) quyết định đổi public; sửa chữ đi cùng PR tạo repo |
+| 2026-12-09 | v1.2 | §4 thêm `material_ui` (Flutter 3.50 deprecate `package:flutter/material.dart`) và ghi rõ không dùng `cupertino_icons`. Không đổi thiết kế. Các điểm plan khác do bước 6 phát hiện để ở `analysis.md`, chưa sửa | Mon (Tech lead) duyệt thêm package 2026-12-09 (tasks.md Đề xuất 2) |
+| 2026-12-09 | v1.3 | §10 NFR-001: iOS deployment target 13 → 15 theo spec v1.3 (Q1 của `analysis.md`). Không đổi thiết kế | Mon (PO, Tech lead) chọn 2026-12-09 |
