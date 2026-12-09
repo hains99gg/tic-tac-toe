@@ -1,8 +1,4 @@
-// Flutter 3.47+ khuyên chuyển sang package material_ui; package này chưa có
-// trong danh sách đã duyệt (plan §4) nên tạm giữ material.dart. Xem "Đề xuất"
-// trong tasks.md.
-// ignore_for_file: deprecated_member_use
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Widget gốc của app. Theme sáng/tối và điều hướng làm ở phase 1–2.
 class TicTacToeApp extends StatelessWidget {

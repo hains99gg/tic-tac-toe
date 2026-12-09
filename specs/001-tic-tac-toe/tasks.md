@@ -2,8 +2,8 @@
 feature: 001-tic-tac-toe
 plan_version: plan.md approved bởi Mon (Tech lead) 2026-12-08 (đồng bộ spec v1.2), kèm data-model.md, contracts/ cùng ngày
 spec_version: spec.md v1.2 (approved 2026-12-08)
-status: chờ Mon xem   # bước 5 AI tự làm; bước 6 Analyze sẽ rà lại file này
-updated: 2026-12-08
+status: đã rà ở bước 6 Analyze (xem analysis.md), chờ Mon xem
+updated: 2026-12-09
 previous: archive/tasks-draft-v0.4.md (bản nháp sớm, không còn hiệu lực)
 ---
 
@@ -49,31 +49,32 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 
 | Phase | Viết test cho | Fixtures |
 |---|---|---|
-| 1 | FR-001 AC1, AC2 (phần đấu máy và 2 người), AC3 (phần offline); FR-002 AC1–AC6; FR-004 AC1 (2 người cùng máy), AC2–AC4, AC6; FR-005 AC1–AC2; NFR-006; NFR-009; NFR-001 (minSdk 26, iOS 13) | `win_cases.json` phần 3×3 |
+| 1 | FR-001 AC1, AC2 (phần đấu máy và 2 người: có đủ 2 lựa chọn 3×3 / Vô hạn và vào được ván **3×3**; vào ván Vô hạn test ở phase 4), AC3 (phần offline); FR-002 AC1–AC6; FR-004 AC1 (2 người cùng máy), AC2–AC4, AC6; FR-005 AC1–AC2; NFR-006; NFR-009; NFR-001 (minSdk 26, iOS 13) | `win_cases.json` phần 3×3 |
 | 2 | FR-012 AC1–AC9 (phần chung và 2 người cùng máy; `outcomeSound` thuần cho mọi chế độ); FR-013 AC1–AC3; FR-014 AC1–AC4; FR-015 AC1, AC2 (từ màn chính và ván offline) | — |
-| 3 | FR-006 AC1–AC6; FR-004 AC1 (đấu máy), AC2 (giữ mức và bên đi trước), AC5; FR-012 AC3–AC4 (đấu máy); NFR-002 | — |
-| 4 | FR-003 AC1–AC9; FR-007 AC1–AC8; NFR-005; FR-004 AC2 trên bàn vô hạn | `win_cases.json` phần vô hạn, `infinite_puzzles.json`, `ai_config.json` |
-| 5 | FR-008 AC1–AC10; FR-009 AC1–AC5; FR-010 AC1, AC3–AC8; FR-011 AC1–AC4; FR-001 AC2–AC3 (phần online); FR-004 AC1 (online); FR-012 AC1, AC3–AC4 (online, theo cách hiểu F1–F3 của checklist); FR-015 AC2 (online), AC3; NFR-004; NFR-007 | `input_cases.json`; chạy lại `win_cases.json` qua `make_move` |
+| 3 | FR-006 AC1–AC6; FR-004 AC1 (đấu máy), AC2 (giữ mức và bên đi trước), AC5; FR-012 AC1 (quân của máy), AC3–AC5 (đấu máy), AC9 (nước cuối của máy); NFR-002 | — |
+| 4 | FR-003 AC1–AC9; FR-007 AC1–AC8; NFR-005; FR-001 AC2 (chọn Vô hạn → vào ván vô hạn); FR-004 AC1 (tô đường thắng trên bàn vô hạn), AC2 trên bàn vô hạn; FR-005 AC1 trên bàn vô hạn | `win_cases.json` phần vô hạn, `infinite_puzzles.json`, `ai_config.json` |
+| 5 | FR-008 AC1–AC10; FR-009 AC1–AC5; FR-010 AC1, AC3–AC8; FR-011 AC1–AC4; FR-001 AC2–AC3 (phần online); FR-004 AC1 (online); FR-012 AC1–AC5, AC9 (online). Cách hiểu đã chốt ở checklist, chép vào prompt bước 7: **F1** rời bằng nút khi đang chơi thì bắt đầu phát `lose` rồi chuyển màn ngay, test chỉ kiểm tra `lose` được gọi trước khi điều hướng; **F2** đang mở Cài đặt từ ván online vẫn phát âm như ở màn ván; **F3** bị tính rời do mất kết nối khi ván đã kết thúc vẫn hiện "Bạn đã rời phòng do mất kết nối quá 60 giây" rồi về màn chính; FR-015 AC2 (online), AC3; NFR-004; NFR-007 | `input_cases.json`; chạy lại `win_cases.json` qua `make_move` |
 
 ## Phase 0 — Môi trường, repo, khung (ngày 1)
 
 | ID | Mô tả | Yêu cầu | Phụ thuộc | Máy | Trạng thái |
 |---|---|---|---|---|---|
-| T-001 | Cài FVM, Flutter stable qua FVM, Android Studio; tạo Android Emulator API 34; `flutter doctor` phần Android xanh | NFR-001, NFR-003 | — | 🪟 | [ ] |
-| T-002 | Tạo repo GitHub **public** (Mon chọn 2026-12-09, Đề xuất 1); `flutter create` (chỉ iOS, Android); `.fvmrc`, `.gitattributes` ép LF, `.gitignore` có `env*.json` (trừ `env.example.json`); commit `pubspec.lock` | NFR-004, ADR-0005 | T-001 | 🪟 | [ ] |
-| T-003 | Thêm đúng các package ở plan §4 (`flutter_riverpod`, `shared_preferences`, `audioplayers`, `supabase_flutter` 2.x, `mocktail` dev); `analysis_options.yaml` dùng `flutter_lints`; `dart_test.yaml` khai báo tag `server`, `perf` | NFR-008 | T-002 | 🪟 | [ ] |
-| T-004 | Đưa tài liệu đã duyệt vào repo: `.specify/` (constitution, templates, prompts), `specs/001-tic-tac-toe/` (spec, plan, data-model, contracts, checklist, tasks), `docs/adr/` ADR-0001 → 0007; sửa 3 chỗ chữ cũ G1–G3 của checklist và chữ "private" ở plan §3.11, ADR-0005 (Đề xuất 1); bỏ thư mục mẫu `specs/001-dang-ky-tai-khoan`, `src/`, `tests/` của workspace; commit làm mốc đầu tiên | NFR-008 (truy vết) | T-002 | 🪟 | [ ] |
-| T-005 | CI: sửa `lock-tests.yml` chặn nhánh `impl/*` sửa `test/` và `integration_test/`; CODEOWNERS đúng đường dẫn thật và tài khoản GitHub của Mon; thêm `ci.yml` chạy `flutter analyze` + `flutter test --exclude-tags server,perf`; bật branch protection cho `main`: bắt buộc PR, bắt buộc check `lock-tests` và `ci` xanh (Đề xuất 1) | NFR-008, ADR-0006 | T-003, T-004 | 🪟 | [ ] |
-| T-006 | Khung thư mục: `lib/app/`, `lib/modules/{game_core,ai,settings,sound,board_ui,local_play,online}/` mỗi module 1 file export; `main.dart` có `ProviderScope`; `test/fixtures/`, `test/server/`, `integration_test/`, `assets/sounds/`, `supabase/migrations/`, `supabase/rollback/`, `env.example.json` giá trị giả | NFR-006, NFR-004 | T-003 | 🪟 | [ ] |
-| T-007 | Khoá màn dọc phía Android: `SystemChrome.setPreferredOrientations([portraitUp])` trong `main()`, `android:screenOrientation="portrait"`; `minSdk` 26 | NFR-009, NFR-001 | T-006 | 🪟 | [ ] |
+| T-001 | Cài FVM, Flutter stable qua FVM, Android Studio; tạo Android Emulator API 34; `flutter doctor` phần Android xanh | NFR-001, NFR-003 | — | 🪟 | [x] |
+| T-002 | Tạo repo GitHub **public** (Mon chọn 2026-12-09, Đề xuất 1); `flutter create` (chỉ iOS, Android); `.fvmrc`, `.gitattributes` ép LF, `.gitignore` có `env*.json` (trừ `env.example.json`); commit `pubspec.lock` | NFR-004, ADR-0005 | T-001 | 🪟 | [x] |
+| T-003 | Thêm đúng các package ở plan §4 (`flutter_riverpod`, `shared_preferences`, `audioplayers`, `supabase_flutter` 2.x, `mocktail` dev); `analysis_options.yaml` dùng `flutter_lints`; `dart_test.yaml` khai báo tag `server`, `perf` | NFR-008 | T-002 | 🪟 | [x] |
+| T-004 | Đưa tài liệu đã duyệt vào repo: `.specify/` (constitution, templates, prompts), `specs/001-tic-tac-toe/` (spec, plan, data-model, contracts, checklist, tasks), `docs/adr/` ADR-0001 → 0007; sửa 3 chỗ chữ cũ G1–G3 của checklist và chữ "private" ở plan §3.11, ADR-0005 (Đề xuất 1); bỏ thư mục mẫu `specs/001-dang-ky-tai-khoan`, `src/`, `tests/` của workspace; commit làm mốc đầu tiên | NFR-008 (truy vết) | T-002 | 🪟 | [x] |
+| T-005 | CI: sửa `lock-tests.yml` chặn nhánh `impl/*` sửa `test/` và `integration_test/`; CODEOWNERS đúng đường dẫn thật và tài khoản GitHub của Mon; thêm `ci.yml` chạy `flutter analyze` + `flutter test --exclude-tags server,perf`; bật branch protection cho `main`: bắt buộc PR, bắt buộc check `check-locked-tests` (workflow `lock-tests`) và `analyze-and-test` (workflow `ci`) xanh (Đề xuất 1) | NFR-008, ADR-0006 | T-003, T-004 | 🪟 | [x] |
+| T-006 | Khung thư mục: `lib/app/`, `lib/modules/{game_core,ai,settings,sound,board_ui,local_play,online}/` mỗi module 1 file export; `main.dart` có `ProviderScope`; `test/fixtures/`, `test/server/`, `integration_test/`, `assets/sounds/`, `supabase/migrations/`, `supabase/rollback/`, `env.example.json` giá trị giả | NFR-006, NFR-004 | T-003 | 🪟 | [x] |
+| T-007 | Khoá màn dọc phía Android: `SystemChrome.setPreferredOrientations([portraitUp])` trong `main()`, `android:screenOrientation="portrait"`; `minSdk` 26 | NFR-009, NFR-001 | T-006 | 🪟 | [x] |
 | T-008 | Mac: cài FVM + cùng phiên bản Flutter, Xcode, CocoaPods, iOS Simulator; tạo **máy ảo chuẩn** Pixel 6, API 34, 4 GB RAM, tăng tốc phần cứng | NFR-001, NFR-005 | — (∥ T-001…T-007) | 🍎 | [ ] |
-| T-009 | Clone repo trên Mac; `Info.plist` chỉ portrait (iPhone + iPad) + `UIRequiresFullScreen`; iOS deployment target 13; chạy app trống trên iOS Simulator và máy ảo chuẩn; commit `ios/Podfile.lock` | NFR-009, NFR-001 | T-007, T-008 | 🍎 | [ ] |
+| T-009 | Clone repo trên Mac; `Info.plist` chỉ portrait (iPhone + iPad) + `UIRequiresFullScreen`; iOS deployment target theo NFR-001 (**chờ Mon quyết**, analysis.md Q1: `flutter create` 3.50.2 đã đặt sẵn 15.0, spec ghi 13; trong lúc chờ giữ 15.0); chạy app trống trên iOS Simulator và máy ảo chuẩn; commit `ios/Podfile.lock` | NFR-009, NFR-001 | T-007, T-008 | 🍎 | [ ] |
+| T-010 | Chuyển sang `material_ui` (Đề xuất 2): `import 'package:material_ui/material_ui.dart'` thay `package:flutter/material.dart` (hoặc chạy `dart fix --apply --code=migrate_design_widgets`), bỏ dòng `ignore_for_file: deprecated_member_use`; bỏ `cupertino_icons` mà `flutter create` tự thêm nhưng chưa được duyệt ở plan §4 và chưa dùng | NFR-008 (constitution §3) | T-006 | 🪟🍎 | [x] |
 
 ## Phase 1 — Luật 3×3, màn chính, 2 người cùng máy (ngày 2)
 
 | ID | Mô tả | Yêu cầu | Phụ thuộc | Máy | Trạng thái |
 |---|---|---|---|---|---|
-| P1-B7 | Bước 7 phase 1: test theo bảng "AC theo phase", Mon duyệt → khoá | (bảng trên) | T-005, T-006 | 🪟 | [ ] |
+| P1-B7 | Bước 7 phase 1: test theo bảng "AC theo phase", Mon duyệt → khoá | (bảng trên) | T-005, T-006, T-010 | 🪟 | [ ] |
 | T-101 | `game_core` kiểu cơ bản: `Mark`, `Cell`, `BoardType` (`winLength`), `Move`, `GameResult` (sealed), `EndReason`, `MoveRejection` (data-model §1.1) | FR-002, NFR-006 | P1-B7 | 🪟 | [ ] |
 | T-102 | `GameState` bất biến + `play()` trả `MoveOutcome`; thứ tự kiểm tra `gameOver` → `outOfBounds` → `occupied`; `isInBounds` cho 3×3; không có API đi lại | FR-002 AC1, AC2, AC5, AC6 | T-101 | 🪟 | [ ] |
 | T-103 | `findWinLine` 4 hướng, hòa 3×3, `replay()`; chạy `win_cases.json` phần 3×3 | FR-002 AC3, AC4, FR-004 AC1 | T-102 | 🪟 | [ ] |
@@ -95,7 +96,7 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 | T-201 | `settings`: `AppSettings`, `ThemePreference`, `SettingsRepository` dùng `shared_preferences` với khoá `settings.sound_on`, `settings.theme`, `settings.display_name`; đọc lỗi/sai kiểu → mặc định | FR-013 AC1, AC3, FR-014 AC1, AC3 | P2-B7 | 🪟 | [ ] |
 | T-202 | Provider cài đặt; `MaterialApp.themeMode` theo `themePreference`; `ColorScheme.fromSeed` sáng/tối; màu chữ và quân X/O tương phản ≥ 4.5:1 | FR-014 AC1–AC4 | T-201 | 🪟 | [ ] |
 | T-203 | Màn Cài đặt: công tắc Âm thanh, chọn Giao diện (3 lựa chọn), ô Tên hiển thị (lưu); mở bằng `Navigator.push` từ màn chính và màn ván, không mất ván | FR-015 AC1, AC2, FR-013 AC2 | T-202, T-108 | 🪟 | [ ] |
-| T-204 | Chọn 4 file WAV CC0 (Kenney.nl hoặc Freesound lọc CC0): `place`, `win`, `lose` dài 1–2 s, `draw` dài 0,8–1,2 s; cắt bằng công cụ miễn phí nếu cần; ghi nguồn + giấy phép vào `assets/sounds/CREDITS.md`; khai báo assets | FR-012 AC3–AC5, AC8 | P2-B7 (∥ T-201…T-203) | 🪟 | [ ] |
+| T-204 | Chọn 4 file WAV CC0 (Kenney.nl hoặc Freesound lọc CC0): `place` ngắn (tiếng quân gỗ gõ bàn), `win`, `lose` dài 1–2 s, `draw` dài 0,8–1,2 s; cắt bằng công cụ miễn phí nếu cần; ghi nguồn + giấy phép vào `assets/sounds/CREDITS.md`; khai báo assets | FR-012 AC3–AC5, AC8 | P2-B7 (∥ T-201…T-203) | 🪟 | [ ] |
 | T-205 | `sound`: `SoundEffect`, `SoundPlayer`, `SoundService` bọc `audioplayers` (`AudioPool` cho `place`, nạp sẵn khi mở app); đọc công tắc mỗi lần phát; bắt lỗi không làm app hỏng; audio context iOS `ambient`; `playSequence` phát nối tiếp; không rung | FR-012 AC1, AC6, AC7, AC9, FR-013 AC1–AC2 | T-201, T-204 | 🪟 | [ ] |
 | T-206 | Hàm thuần `outcomeSound(...)` cho mọi chế độ (2 người: ai thắng cũng `win`; đấu máy/online: thắng `win`, thua `lose`; hòa `draw`) | FR-012 AC3–AC5 | P2-B7 (∥ T-205) | 🪟 | [ ] |
 | T-207 | Nối âm thanh vào `LocalGameController`: quân được chấp nhận → `place`; bị từ chối → không âm; nước kết thúc ván → `playSequence([place, outcome])` | FR-012 AC1, AC2, AC9 | T-205, T-206, T-104 | 🪟 | [ ] |
@@ -112,7 +113,7 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 | T-303 | 3×3 mức Khó: minimax đầy đủ có ghi nhớ | FR-006 AC4 | T-301 (∥ T-302) | 🪟 | [ ] |
 | T-304 | `LocalGameController` chế độ `vsAi`: `humanMark`, khoá bàn khi máy nghĩ, trễ 0,3–0,8 s lấy từ `Random`, gọi AI qua Isolate; `gameToken` huỷ nước máy khi Ván mới hoặc rời ván (không đặt quân, không âm) | FR-006 AC5, FR-004 AC5 | T-302, T-303, T-207 | 🪟 | [ ] |
 | T-305 | Màn thiết lập đấu máy: loại bàn (T-107), mức (mặc định Trung bình), đi trước/sau (mặc định đi trước); Ván mới giữ mức và bên đi trước | FR-006 AC1, FR-004 AC2 | T-304 | 🪟 | [ ] |
-| T-306 | Màn ván đấu máy: "Bạn thắng" / "Máy thắng" / "Hòa"; âm `win`/`lose`/`draw` theo bên của người chơi | FR-004 AC1, FR-012 AC3–AC4 | T-305 | 🪟 | [ ] |
+| T-306 | Màn ván đấu máy: "Bạn thắng" / "Máy thắng" / "Hòa"; âm `win`/`lose`/`draw` theo bên của người chơi; quân của máy cũng phát `place`, nước cuối của máy phát `place` rồi âm kết quả | FR-004 AC1, FR-012 AC1, AC3–AC5, AC9 | T-305 | 🪟 | [ ] |
 | T-307 | iOS + Android ở chế độ máy bay: chơi đủ đấu máy và 2 người cùng máy trên 3×3, có âm thanh, sáng/tối | FR-006 AC6, NFR-002, NFR-001 | T-306, P2-B9 | 🍎 | [ ] |
 | P3-B9 | Converge phase 3 (gồm đối chiếu lại phase 1–3) | FR-001, 002, 004, 005, 006, 012 – 015 | T-307 | 🍎 | [ ] |
 | T-308 | Merge `main`, tag **`v0.1`** (offline 3×3 có âm thanh và sáng/tối) | mốc spec §1 | P3-B9 | 🍎 | [ ] |
@@ -165,7 +166,7 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 | T-517 | Controller: `resign`, `leave`, `requestRematch`; `opponentInRoom = false` → ẩn Chơi lại, hiện "Đối thủ đã rời phòng" (cả khi đang chờ đối thủ đồng ý) | FR-010 AC3–AC5, FR-011 AC1–AC4 | T-515 (∥ T-516) | 🍎 | [ ] |
 | T-518 | Màn Chơi online: Tạo phòng (chọn bàn, T-107) / Vào phòng (nhập mã, không chọn bàn); kiểm tra tên (lỗi tại ô nhập) và mã ở client; "Không có kết nối mạng", "Bạn vẫn đang ở trong một phòng khác. Thử lại sau 1 phút."; màn chờ: mã, nút sao chép, "Đang chờ đối thủ", quay lại có xác nhận → rời, phòng xoá | FR-001 AC2–AC3, FR-008 AC1, AC3, AC6–AC9 | T-513, T-516, T-517 | 🪟 | [ ] |
 | T-519 | Màn ván online (cả 2 loại bàn): ghi loại bàn, lượt, "Đối thủ đang offline"; Đầu hàng và Rời phòng có xác nhận; `PopScope` báo rời là thua; "Bạn thắng" / "Bạn thua" / "Hòa"; Chơi lại / "Đang chờ đối thủ đồng ý" / "Đối thủ đã rời phòng"; thông báo "Bạn đã rời phòng do mất kết nối quá 60 giây" rồi về màn chính (cả khi ván đã kết thúc, F3) | FR-001 AC3, FR-004 AC1, FR-010 AC1, AC3–AC4, AC8, FR-011 AC2, AC4 | T-518 | 🪟 | [ ] |
-| T-520 | Âm thanh online: `place` cho quân mình và đối thủ; âm kết quả theo bên mình; thắng do đối thủ đầu hàng/rời → `win`; tự đầu hàng → `lose`; tự rời khi đang chơi → bắt đầu `lose` rồi chuyển màn ngay (F1); `exitedByTimeout` → không âm; vẫn phát khi đang mở Cài đặt (F2) | FR-012 AC1, AC3–AC5, AC9 | T-519 | 🪟 | [ ] |
+| T-520 | Âm thanh online: `place` cho quân mình và đối thủ; nước bị server từ chối hoặc gửi thất bại → không âm; âm kết quả theo bên mình; thắng do đối thủ đầu hàng/rời → `win`; tự đầu hàng → `lose`; tự rời khi đang chơi → bắt đầu `lose` rồi chuyển màn ngay (F1); `exitedByTimeout` → không âm; vẫn phát khi đang mở Cài đặt (F2) | FR-012 AC1–AC5, AC9 | T-519 | 🪟 | [ ] |
 | T-521 | Cài đặt mở từ màn ván online: `push`, heartbeat vẫn chạy, không tính rời; đổi tên chỉ áp dụng cho phòng sau | FR-015 AC2, AC3 | T-519 (∥ T-520) | 🪟 | [ ] |
 | T-522 | README repo: cách chạy (`--dart-define-from-file`), tạo `env*.json`, cách Restore project Supabase bị tạm dừng, cách áp dụng/rollback migration, chạy test `server`/`perf` | NFR-004 (plan §5, §6) | T-511 | 🪟🍎 | [ ] |
 | T-523 | Thử thật 2 máy iOS Simulator ↔ Android Emulator: tạo/vào phòng, 2 loại bàn, nền < 60 s và > 64 s, đầu hàng, chơi lại; chạy test đo thời gian 20 lần (FR-008 AC2, FR-009 AC1); **kiểm tra tay NFR-008** trên máy thật (cảm nhận âm, trễ ≤ 100 ms, nút im lặng iPhone), ghi kết quả cho Converge | FR-008 – FR-012, NFR-008 | T-520, T-521, T-511 | 🍎 | [ ] |
@@ -174,7 +175,7 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 
 ## Thứ tự thực hiện
 
-1. **Ngày 1:** T-001 → T-002 → T-003, T-004 (song song) → T-005, T-006 (song song) → T-007. Tối: T-008 (song song được với cả nhóm Windows) → T-009. Trong ngày: bước 6 Analyze rồi `P1-B7`. T-501 làm bất kỳ lúc nào trước `P5-B7`.
+1. **Ngày 1:** T-001 → T-002 → T-003, T-004 (song song) → T-005, T-006 (song song) → T-007. Tối: T-008 (song song được với cả nhóm Windows) → T-009. Trong ngày: bước 6 Analyze (kèm T-010) rồi `P1-B7`. T-501 làm bất kỳ lúc nào trước `P5-B7`.
 2. **Ngày 2:** `P1-B7` → T-101 → T-102 → T-103 → T-104, T-105 (song song); T-106 → T-107 song song với nhóm `game_core` → T-108 → T-109, T-110 (song song) → tối T-111 → `P1-B9`. Tối: `P2-B7`.
 3. **Ngày 3 sáng:** T-201 → T-202 → T-203; T-204, T-206 song song với T-201…T-203 → T-205 → T-207. `P3-B7` viết song song.
 4. **Ngày 3 chiều:** T-301 → T-302, T-303 (song song) → T-304 → T-305 → T-306. Tối: T-208, T-307 → `P2-B9`, `P3-B9` → T-308 (**v0.1**).
@@ -183,7 +184,7 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 7. **Ngày 6:** `P5-B7` → T-502 → T-503 → T-504 → T-505 → T-506; T-507 → T-508, T-509 (song song) → T-510 → T-511. T-512, T-513 song song với nhóm SQL. Tối: T-514 → T-515 → T-516, T-517 (song song).
 8. **Ngày 7:** T-518 → T-519 → T-520, T-521 (song song); T-522. Tối: T-523 → `P5-B9` → T-524.
 
-## Tóm tắt truy vết (bước 6 sẽ làm ma trận đầy đủ)
+## Tóm tắt truy vết (ma trận đầy đủ ở `analysis.md`)
 
 | Yêu cầu | Task |
 |---|---|
@@ -209,7 +210,7 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 | NFR-005 | T-008, T-402, T-415 |
 | NFR-006 | T-006, T-101 |
 | NFR-007 | T-502, T-513 |
-| NFR-008 | T-003 – T-005, T-208, T-523, mọi `Pn-B7` |
+| NFR-008 | T-003 – T-005, T-010, T-208, T-523, mọi `Pn-B7` |
 | NFR-009 | T-007, T-009 |
 
 ## Phụ lục: học Dart theo phase (không phải task, chỉ gợi ý cho người biết JS)
@@ -232,10 +233,10 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
    - Lưu ý: GitHub không cho tự approve PR của chính mình, nên **không** bật "Require approvals"; "Mon duyệt" = Mon xem diff rồi tự merge.
    - Hệ quả cho repo public: mọi thứ trong repo ai cũng đọc được. `env*.json` (URL, anon key, `service_role` của `ttt-test`) **tuyệt đối không commit** (đã có trong `.gitignore`, T-002).
    - Chỗ cần cập nhật chữ khi đưa vào repo (T-004): plan §3.11 và ADR-0005 đang ghi "GitHub private".
-2. **Thêm package `material_ui` (phát hiện ở T-006, T-007).** Từ Flutter 3.47, `package:flutter/material.dart` bị đánh dấu deprecated; Flutter khuyên dùng package chính thức `material_ui` ([hướng dẫn](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui)). Package này chưa có trong plan §4.
+2. **Thêm package `material_ui` (phát hiện ở T-006, T-007).** `material_ui` dùng được từ Flutter 3.47; từ Flutter 3.50 (bản dự án đang ghim) `package:flutter/material.dart` bị đánh dấu deprecated; Flutter khuyên dùng package chính thức `material_ui` ([hướng dẫn](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui)). Package này chưa có trong plan §4.
    - **Mon đồng ý hướng đề xuất (2026-12-09):** thêm `material_ui` vào plan §4 và chuyển import trước `P1-B7`, để test phase 1 dùng widget Material từ package mới (chạy `dart fix --apply --code=migrate_design_widgets`).
    - Tạm thời: `lib/app/app.dart` có `// ignore_for_file: deprecated_member_use` để `flutter analyze` trong CI không đỏ; bỏ dòng này khi chuyển.
-   - Bước 6 Analyze ghi vào `analysis.md` và cập nhật plan §4.
+   - ✓ Bước 6 Analyze (2026-12-09): đã ghi vào `analysis.md`, cập nhật plan §4 và làm luôn T-010 (chuyển import, bỏ dòng `ignore_for_file`, bỏ `cupertino_icons` chưa được duyệt).
 
 ## Nghi vấn về test
 
