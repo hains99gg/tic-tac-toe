@@ -147,7 +147,7 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 | ID | Mô tả | Yêu cầu | Phụ thuộc | Máy | Trạng thái |
 |---|---|---|---|---|---|
 | T-501 | Tạo 2 project Supabase Free `ttt-dev`, `ttt-test`; bật Anonymous sign-ins; tạo tay `env.json`, `env.test.json` (có `service_role` của **riêng** `ttt-test`) trên cả 2 máy, không commit. Làm trước `P5-B7` vì test server cần project để chạy | NFR-003, NFR-004 | T-006 (∥ bất kỳ lúc nào trước P5-B7) | 🪟🍎 | [ ] |
-| P5-B7 | Bước 7 phase 5 (gồm `test/server/` gọi `ttt-test`) | (bảng trên) | P4-B9, T-501 | 🪟 | [ ] |
+| P5-B7 | Bước 7 phase 5 (gồm `test/server/` gọi `ttt-test`), điểm bám mới ở `test/helpers/ui_hooks_p5.dart`; test app chạy được không cần Supabase; test server (tag `server`) cần `env.test.json` của `ttt-test` (T-501), chạy lần đầu ở bước 8 sau T-511; Mon duyệt → khoá | (bảng trên) | P4-B9, T-501 | 🪟 | [x] |
 | T-502 | `0001_init.sql` phần bảng: `rooms`, `moves`, `player_presence`, ràng buộc, index, RLS chỉ `select`, thêm `rooms` vào publication realtime; `0001_init_down.sql` | FR-008, FR-009 AC2, NFR-007 | P5-B7 | 🪟 | [ ] |
 | T-503 | Hàm SQL nội bộ: `normalize_room_code`, `display_name_length`, hằng số T_off 9 s / T_leave 64 s, `remove_player`, `expire_stale_players` | FR-008 AC6, AC8, FR-010 AC4–AC6 | T-502 | 🪟 | [ ] |
 | T-504 | RPC `create_room` (sinh mã không trùng, `INVALID_*`, `ALREADY_IN_ROOM`) và `join_room` (khoá dòng, `ROOM_NOT_FOUND` / `ROOM_FULL` / `ROOM_FINISHED`, 2 người vào cùng lúc thì đúng 1) | FR-008 AC1–AC4, AC6, AC8–AC10 | T-503 | 🪟 | [ ] |

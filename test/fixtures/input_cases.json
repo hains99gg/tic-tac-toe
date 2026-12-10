@@ -1,0 +1,372 @@
+{
+ "names": [
+  {
+   "id": "empty",
+   "raw": "",
+   "expect": "empty"
+  },
+  {
+   "id": "spaces_only",
+   "raw": "   ",
+   "expect": "empty"
+  },
+  {
+   "id": "whitespace_mixed",
+   "raw": " \t \n ",
+   "expect": "empty"
+  },
+  {
+   "id": "trim_both",
+   "raw": "  Mon  ",
+   "expect": "ok",
+   "trimmed": "Mon",
+   "length": 3
+  },
+  {
+   "id": "inner_space_kept",
+   "raw": "Mon Bin",
+   "expect": "ok",
+   "trimmed": "Mon Bin",
+   "length": 7
+  },
+  {
+   "id": "ascii_1",
+   "raw": "A",
+   "expect": "ok",
+   "trimmed": "A",
+   "length": 1
+  },
+  {
+   "id": "ascii_20",
+   "raw": "abcdefghijklmnopqrst",
+   "expect": "ok",
+   "trimmed": "abcdefghijklmnopqrst",
+   "length": 20
+  },
+  {
+   "id": "ascii_21",
+   "raw": "abcdefghijklmnopqrstu",
+   "expect": "tooLong"
+  },
+  {
+   "id": "ascii_20_with_outer_spaces",
+   "raw": "  abcdefghijklmnopqrst  ",
+   "expect": "ok",
+   "trimmed": "abcdefghijklmnopqrst",
+   "length": 20
+  },
+  {
+   "id": "ascii_21_after_trim",
+   "raw": " abcdefghij klmnopqrst ",
+   "expect": "tooLong"
+  },
+  {
+   "id": "vi_nfc_name",
+   "raw": "Nguyễn Thị Ánh",
+   "expect": "ok",
+   "trimmed": "Nguyễn Thị Ánh",
+   "length": 14
+  },
+  {
+   "id": "vi_nfd_name",
+   "raw": "Nguyễn Thị Ánh",
+   "expect": "ok",
+   "trimmed": "Nguyễn Thị Ánh",
+   "length": 14
+  },
+  {
+   "id": "vi_nfc_x20",
+   "raw": "ễễễễễễễễễễễễễễễễễễễễ",
+   "expect": "ok",
+   "trimmed": "ễễễễễễễễễễễễễễễễễễễễ",
+   "length": 20
+  },
+  {
+   "id": "vi_nfc_x21",
+   "raw": "ễễễễễễễễễễễễễễễễễễễễễ",
+   "expect": "tooLong"
+  },
+  {
+   "id": "vi_nfd_x20",
+   "raw": "ễễễễễễễễễễễễễễễễễễễễ",
+   "expect": "ok",
+   "trimmed": "ễễễễễễễễễễễễễễễễễễễễ",
+   "length": 20
+  },
+  {
+   "id": "vi_nfd_x21",
+   "raw": "ễễễễễễễễễễễễễễễễễễễễễ",
+   "expect": "tooLong"
+  },
+  {
+   "id": "emoji_single",
+   "raw": "😀",
+   "expect": "ok",
+   "trimmed": "😀",
+   "length": 1
+  },
+  {
+   "id": "emoji_single_x20",
+   "raw": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+   "expect": "ok",
+   "trimmed": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+   "length": 20
+  },
+  {
+   "id": "emoji_single_x21",
+   "raw": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+   "expect": "tooLong"
+  },
+  {
+   "id": "emoji_zwj_family",
+   "raw": "👨‍👩‍👧",
+   "expect": "ok",
+   "trimmed": "👨‍👩‍👧",
+   "length": 1
+  },
+  {
+   "id": "emoji_zwj_family_x20",
+   "raw": "👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧",
+   "expect": "ok",
+   "trimmed": "👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧",
+   "length": 20
+  },
+  {
+   "id": "emoji_zwj_family_x21",
+   "raw": "👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧",
+   "expect": "tooLong"
+  },
+  {
+   "id": "emoji_skin_tone_x20",
+   "raw": "👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽",
+   "expect": "ok",
+   "trimmed": "👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽",
+   "length": 20
+  },
+  {
+   "id": "emoji_skin_tone_x21",
+   "raw": "👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽",
+   "expect": "tooLong"
+  },
+  {
+   "id": "emoji_zwj_skin_tone_x20",
+   "raw": "👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻",
+   "expect": "ok",
+   "trimmed": "👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻",
+   "length": 20
+  },
+  {
+   "id": "emoji_zwj_skin_tone_x21",
+   "raw": "👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻👩🏽‍💻",
+   "expect": "tooLong"
+  },
+  {
+   "id": "flag",
+   "raw": "🇻🇳",
+   "expect": "ok",
+   "trimmed": "🇻🇳",
+   "length": 1
+  },
+  {
+   "id": "flag_x20",
+   "raw": "🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳",
+   "expect": "ok",
+   "trimmed": "🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳",
+   "length": 20
+  },
+  {
+   "id": "flag_x21",
+   "raw": "🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳",
+   "expect": "tooLong"
+  },
+  {
+   "id": "emoji_variation_selector_x20",
+   "raw": "❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️",
+   "expect": "ok",
+   "trimmed": "❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️",
+   "length": 20
+  },
+  {
+   "id": "emoji_variation_selector_x21",
+   "raw": "❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️",
+   "expect": "tooLong"
+  },
+  {
+   "id": "flag_tag_sequence_x20",
+   "raw": "🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "expect": "ok",
+   "trimmed": "🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "length": 20
+  },
+  {
+   "id": "flag_tag_sequence_x21",
+   "raw": "🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "expect": "tooLong"
+  },
+  {
+   "id": "mixed_text_emoji",
+   "raw": "Mon 🇻🇳👍🏽👨‍👩‍👧",
+   "expect": "ok",
+   "trimmed": "Mon 🇻🇳👍🏽👨‍👩‍👧",
+   "length": 7
+  },
+  {
+   "id": "mixed_20",
+   "raw": "Bình🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽",
+   "expect": "ok",
+   "trimmed": "Bình🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽",
+   "length": 20
+  },
+  {
+   "id": "mixed_21",
+   "raw": "Bình🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳🇻🇳👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽👍🏽",
+   "expect": "tooLong"
+  }
+ ],
+ "codes": [
+  {
+   "id": "upper_ok",
+   "raw": "K7M2QX",
+   "normalized": "K7M2QX",
+   "expect": "ok"
+  },
+  {
+   "id": "all_allowed_letters",
+   "raw": "ABCDEF",
+   "normalized": "ABCDEF",
+   "expect": "ok"
+  },
+  {
+   "id": "digits_2_to_9",
+   "raw": "234789",
+   "normalized": "234789",
+   "expect": "ok"
+  },
+  {
+   "id": "lower",
+   "raw": "k7m2qx",
+   "normalized": "K7M2QX",
+   "expect": "ok"
+  },
+  {
+   "id": "hyphen",
+   "raw": "K7M-2QX",
+   "normalized": "K7M2QX",
+   "expect": "ok"
+  },
+  {
+   "id": "lower_with_hyphen",
+   "raw": "k7m-2qx",
+   "normalized": "K7M2QX",
+   "expect": "ok"
+  },
+  {
+   "id": "spaces",
+   "raw": " K7M 2QX ",
+   "normalized": "K7M2QX",
+   "expect": "ok"
+  },
+  {
+   "id": "mixed_separators",
+   "raw": "k7-m2 q-x",
+   "normalized": "K7M2QX",
+   "expect": "ok"
+  },
+  {
+   "id": "has_zero",
+   "raw": "K7M2Q0",
+   "normalized": "K7M2Q0",
+   "expect": "invalid"
+  },
+  {
+   "id": "has_letter_O",
+   "raw": "K7M2QO",
+   "normalized": "K7M2QO",
+   "expect": "invalid"
+  },
+  {
+   "id": "has_lower_o",
+   "raw": "k7m2qo",
+   "normalized": "K7M2QO",
+   "expect": "invalid"
+  },
+  {
+   "id": "has_one",
+   "raw": "K7M2Q1",
+   "normalized": "K7M2Q1",
+   "expect": "invalid"
+  },
+  {
+   "id": "has_letter_I",
+   "raw": "K7M2QI",
+   "normalized": "K7M2QI",
+   "expect": "invalid"
+  },
+  {
+   "id": "has_lower_i",
+   "raw": "k7m2qi",
+   "normalized": "K7M2QI",
+   "expect": "invalid"
+  },
+  {
+   "id": "has_symbol",
+   "raw": "K7M2Q!",
+   "normalized": "K7M2Q!",
+   "expect": "invalid"
+  },
+  {
+   "id": "has_underscore",
+   "raw": "K7M_2Q",
+   "normalized": "K7M_2Q",
+   "expect": "invalid"
+  },
+  {
+   "id": "has_dot",
+   "raw": "K7M.2QX",
+   "normalized": "K7M.2QX",
+   "expect": "invalid"
+  },
+  {
+   "id": "has_tab",
+   "raw": "K7M\t2QX",
+   "normalized": "K7M\t2QX",
+   "expect": "invalid"
+  },
+  {
+   "id": "has_vietnamese_letter",
+   "raw": "K7M2QĐ",
+   "normalized": "K7M2QĐ",
+   "expect": "invalid"
+  },
+  {
+   "id": "len_5",
+   "raw": "K7M2Q",
+   "normalized": "K7M2Q",
+   "expect": "invalid"
+  },
+  {
+   "id": "len_7",
+   "raw": "K7M2QXA",
+   "normalized": "K7M2QXA",
+   "expect": "invalid"
+  },
+  {
+   "id": "len_7_after_normalize",
+   "raw": "k7m-2qx-a",
+   "normalized": "K7M2QXA",
+   "expect": "invalid"
+  },
+  {
+   "id": "empty",
+   "raw": "",
+   "normalized": "",
+   "expect": "invalid"
+  },
+  {
+   "id": "only_separators",
+   "raw": " - - ",
+   "normalized": "",
+   "expect": "invalid"
+  }
+ ]
+}
