@@ -3,9 +3,11 @@
 // sound_assets_test.dart, cảm nhận là kiểm tra tay theo NFR-008).
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tic_tac_toe/modules/game_core/game_core.dart';
-import 'package:tic_tac_toe/modules/local_play/local_play.dart';
-import 'package:tic_tac_toe/modules/sound/sound.dart';
+import 'package:tic_tac_toe/modules/game_core/game_core.dart'
+    show Draw, EndReason, Mark, Win;
+import 'package:tic_tac_toe/modules/local_play/local_play.dart' show GameMode;
+import 'package:tic_tac_toe/modules/sound/sound.dart'
+    show SoundEffect, outcomeSound;
 
 Win _win(Mark m, [EndReason r = EndReason.line]) => Win(
   m,

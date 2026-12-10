@@ -128,10 +128,17 @@ double _opacityOf(RenderObject start) {
 List<String> lowContrastTexts(WidgetTester tester, {double min = 4.5}) {
   final bad = <String>[];
   const fallback = Color(0xFF000000);
-  for (final p in tester.allRenderObjects.whereType<RenderParagraph>()) {
+  // Chỉ chữ đang hiện trên màn (bỏ màn bị che phía sau, bỏ chữ trong suốt).
+  final paragraphs = find
+      .byType(RichText)
+      .evaluate()
+      .map((e) => e.renderObject)
+      .whereType<RenderParagraph>();
+  for (final p in paragraphs) {
     if (!p.attached || !p.hasSize || p.size.isEmpty) continue;
-    final bg = _effectiveBackground(p, fallback);
     final opacity = _opacityOf(p);
+    if (opacity == 0) continue;
+    final bg = _effectiveBackground(p, fallback);
     p.text.visitChildren((span) {
       if (span is TextSpan && (span.text?.trim().isNotEmpty ?? false)) {
         final color = span.style?.color;

@@ -92,7 +92,7 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 
 | ID | Mô tả | Yêu cầu | Phụ thuộc | Máy | Trạng thái |
 |---|---|---|---|---|---|
-| P2-B7 | Bước 7 phase 2 | (bảng trên) | P1-B9 | 🍎 | [ ] |
+| P2-B7 | Bước 7 phase 2: test theo bảng "AC theo phase" (gồm G1, G2 của spec v1.4), điểm bám mới ở `test/helpers/ui_hooks_p2.dart`; Mon duyệt → khoá | (bảng trên) | P1-B9 | 🪟 | [x] |
 | T-201 | `settings`: `AppSettings`, `ThemePreference`, `SettingsRepository` dùng `shared_preferences` với khoá `settings.sound_on`, `settings.theme`, `settings.display_name`; đọc lỗi/sai kiểu → mặc định | FR-013 AC1, AC3, FR-014 AC1, AC3 | P2-B7 | 🪟 | [ ] |
 | T-202 | Provider cài đặt; `MaterialApp.themeMode` theo `themePreference`; `ColorScheme.fromSeed` sáng/tối; màu chữ và quân X/O tương phản ≥ 4.5:1 | FR-014 AC1–AC4 | T-201 | 🪟 | [ ] |
 | T-203 | Màn Cài đặt: công tắc Âm thanh, chọn Giao diện (3 lựa chọn), ô Tên hiển thị (lưu); mở bằng `Navigator.push` từ màn chính và màn ván, không mất ván | FR-015 AC1, AC2, FR-013 AC2 | T-202, T-108 | 🪟 | [ ] |
