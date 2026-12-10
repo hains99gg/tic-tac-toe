@@ -86,7 +86,7 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 | T-109 | Quay lại khi đang trong ván: `PopScope` + hộp xác nhận; đồng ý → màn chính, huỷ → không đổi gì | FR-001 AC3 | T-108 | 🪟 | [x] |
 | T-110 | Không lưu ván và không đụng mạng ở offline: state ván chỉ trong bộ nhớ, mở lại app vào màn chính; không import/khởi tạo Supabase ngoài module `online` | FR-004 AC4, AC6, FR-005 AC2, NFR-002 | T-108 | 🪟 | [x] |
 | T-111 | Chạy toàn bộ test + app trên iOS Simulator; sửa lỗi riêng iOS (safe area, vuốt quay lại với `PopScope`) | FR-001 AC3, NFR-001 | T-109, T-110, T-009 | 🍎 | [ ] |
-| P1-B9 | Converge phase 1 (`converge-report.md` lần 1: converged, 2026-12-10; T-111 chờ Mac, đối chiếu lại sau) | FR-001, 002, 004, 005 | T-111 | 🍎 | [x] |
+| P1-B9 | Converge phase 1 (`archive/converge-report-phase1.md` lần 1: converged, 2026-12-10; T-111 chờ Mac, đối chiếu lại sau) | FR-001, 002, 004, 005 | T-111 | 🍎 | [x] |
 
 ## Phase 2 — Cài đặt, giao diện sáng/tối, âm thanh (ngày 3, sáng)
 
@@ -101,7 +101,7 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 | T-206 | Hàm thuần `outcomeSound(...)` cho mọi chế độ (2 người: ai thắng cũng `win`; đấu máy/online: thắng `win`, thua `lose`; hòa `draw`) | FR-012 AC3–AC5 | P2-B7 (∥ T-205) | 🪟 || [x] |
 | T-207 | Nối âm thanh vào `LocalGameController`: quân được chấp nhận → `place`; bị từ chối → không âm; nước kết thúc ván → `playSequence([place, outcome])` | FR-012 AC1, AC2, AC9 | T-205, T-206, T-104 | 🪟 || [x] |
 | T-208 | iOS: kiểm tra âm thanh phát được, theme đổi theo hệ thống khi app đang mở; nghe thử 4 file và ghi nhận xét (dùng cho kiểm tra tay ở T-523) | FR-012 AC6, FR-014 AC2, NFR-008 | T-203, T-207 | 🍎 | [ ] |
-| P2-B9 | Converge phase 2 | FR-012 – FR-015 (phần phase 2) | T-208 | 🍎 | [ ] |
+| P2-B9 | Converge phase 2 (`converge-report.md` lần 1: converged, 174/174 xanh, 2026-12-10; T-208 chờ Mac, nghe tay NFR-008 ghi ở lần converge sau; báo cáo phase 1 chuyển sang `archive/converge-report-phase1.md`) | FR-012 – FR-015 (phần phase 2) | T-208 | 🍎 | [x] |
 
 ## Phase 3 — Đấu với máy 3×3 → v0.1 (ngày 3, chiều + tối)
 
@@ -248,13 +248,14 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
    - Bấm "Ván mới" khi bàn còn trống (chưa ai đi): **không hỏi xác nhận**, vì không có gì để mất. Chỉ hỏi khi ván đang dở (đã có nước và chưa kết thúc).
    - Quay lại khi ván **đã kết thúc** (hoặc bàn còn trống): **về màn chính luôn, không hỏi**. Chỉ hỏi khi ván đang dở (FR-001 AC3).
    - Nếu Mon muốn khác, sửa spec rồi thêm test ở bước 7 phase sau.
-   - Bước 9 phase 1 (2026-12-10): ghi vào `converge-report.md` mục 3.1 (G1, G2). **Mon chọn đưa vào spec v1.4** (2026-12-10); test thêm ở `P2-B7` (bảng "AC theo phase").
+   - Bước 9 phase 1 (2026-12-10): ghi vào `archive/converge-report-phase1.md` mục 3.1 (G1, G2). **Mon chọn đưa vào spec v1.4** (2026-12-10); test thêm ở `P2-B7` (bảng "AC theo phase").
 
 5. **Bước 8 phase 2 (2026-12-10): 3 chỗ làm khác tasks/plan, chờ Mon xem.**
    - **File âm thanh (T-204):** máy làm việc của bước 8 không vào được Kenney.nl/Freesound (mạng chặn), nên 4 file WAV được **tự tổng hợp** bằng `tool/generate_sounds.py` (chỉ dùng toán, CC0 1.0), ghi ở `assets/sounds/CREDITS.md`. Đạt độ dài và định dạng test yêu cầu. Mon nghe thử; muốn thay bằng file Kenney/Freesound thì giữ đúng tên file và độ dài, sửa dòng tương ứng trong `CREDITS.md`.
    - **`GameMode` chuyển vào `game_core`** (`local_play` vẫn export lại như cũ): `outcomeSound` của `sound` cần `GameMode`, mà plan §3.1 không cho `sound` phụ thuộc `local_play`.
    - **Nút Cài đặt ở màn ván** nhận callback từ `app` (giống màn chính), vì plan §3.1 không cho `local_play` phụ thuộc `settings`.
    - T-208 (kiểm tra iOS, nghe thử) chưa làm: cần Mac/iPhone.
+   - Bước 9 phase 2 (2026-12-10): cả 3 chỗ **không khác spec** (FR-012 AC8 chỉ đòi CC0 + ghi nguồn; Tên hiển thị trong Cài đặt có ở FR-015 AC1). Đã đồng bộ `GameMode` vào `plan.md` §3.1, `data-model.md` §1.3, `contracts/game-core-api.md` §1. Khi thay file âm thanh, sửa `_lengths` trong `audio_sound_player.dart` (xem `converge-report.md` mục 3).
 
 ## Nghi vấn về test
 
