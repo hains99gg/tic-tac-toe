@@ -140,7 +140,7 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 | T-415 | Chạy `integration_test` tag `perf` trên **máy ảo chuẩn**: cuộn/phóng bàn 300 quân ≥ 50 fps, AI Khó ≤ 1,5 s; tối ưu vẽ nếu chưa đạt | NFR-005, FR-007 AC6 | T-414 | 🍎 | [ ] |
 | T-416 | iOS Simulator: kiểm tra vuốt, chụm 2 ngón, chạm không nhầm vuốt, nút "Về nước cuối" | FR-003 AC5–AC7, NFR-001 | T-406 | 🍎 | [ ] |
 | P4-B9 | Converge phase 4 (`converge-report.md` lần 1: converged, 465/465 xanh, 2026-12-10; T-415, T-416 chờ Mac; spec lên v1.5 (mốc thời gian máy đi, máy chờ khi hộp xác nhận mở); plan §3, §8.2 đồng bộ; báo cáo phase 3 chuyển sang `archive/converge-report-phase3.md`) | FR-003, FR-007, NFR-005 | T-413, T-415, T-416 | 🍎 | [x] |
-| T-417 | Merge `main`, tag `v0.2` | — | P4-B9 | 🍎 | [ ] |
+| T-417 | Merge `main`, tag `v0.2` (tag annotated trên commit `0300963`, 2026-12-10; T-415, T-416 chờ Mac) | — | P4-B9 | 🍎 | [x] |
 
 ## Phase 5 — Online (ngày 6–7)
 
