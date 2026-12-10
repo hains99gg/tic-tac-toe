@@ -1,4 +1,4 @@
-// Màn ván 2 người cùng máy (T-108, T-109).
+// Màn ván offline: 2 người cùng máy (T-108, T-109) và đấu máy (T-306).
 // FR-005 AC1 (hiện lượt), FR-004 AC1–AC3 (kết quả, Ván mới), FR-001 AC3
 // (quay lại có xác nhận).
 
@@ -23,11 +23,16 @@ class LocalGameScreen extends ConsumerWidget {
   /// Mở màn Cài đặt (do `app` nối vào).
   final void Function(BuildContext context) onOpenSettings;
 
-  static String statusText(GameResult result, Mark turn) => switch (result) {
-    Ongoing() => turn == Mark.x ? 'Lượt X' : 'Lượt O',
-    Win(:final winner) => winner == Mark.x ? 'X thắng' : 'O thắng',
-    Draw() => 'Hòa',
-  };
+  /// Dòng trạng thái. Đấu máy ([humanMark] khác `null`): "Bạn thắng" /
+  /// "Máy thắng" / "Hòa" (FR-004 AC1).
+  static String statusText(GameResult result, Mark turn, {Mark? humanMark}) =>
+      switch (result) {
+        Ongoing() => turn == Mark.x ? 'Lượt X' : 'Lượt O',
+        Win(:final winner) when humanMark != null =>
+          winner == humanMark ? 'Bạn thắng' : 'Máy thắng',
+        Win(:final winner) => winner == Mark.x ? 'X thắng' : 'O thắng',
+        Draw() => 'Hòa',
+      };
 
   Future<void> _onNewGame(
     BuildContext context,
@@ -45,13 +50,19 @@ class LocalGameScreen extends ConsumerWidget {
     controller.newGame();
   }
 
-  Future<void> _onBack(BuildContext context) async {
+  Future<void> _onBack(
+    BuildContext context,
+    LocalGameController controller,
+  ) async {
     final ok = await showConfirmDialog(
       context,
       title: 'Rời ván?',
       message: 'Ván đang chơi sẽ không được lưu.',
     );
-    if (ok && context.mounted) Navigator.of(context).pop();
+    if (!ok || !context.mounted) return;
+    // Bỏ nước máy ngay, không đợi màn đóng xong (FR-004 AC5).
+    controller.cancelPendingAi();
+    Navigator.of(context).pop();
   }
 
   @override
@@ -64,12 +75,17 @@ class LocalGameScreen extends ConsumerWidget {
       Win(:final line) => line,
       _ => const <Cell>[],
     };
+    final humanMark = config.mode == GameMode.vsAi ? config.humanMark : null;
 
     return PopScope(
       // Chỉ hỏi khi ván đang dở; bàn trống hoặc ván đã xong thì quay lại luôn.
       canPop: !view.inProgress,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _onBack(context);
+        if (didPop) {
+          controller.cancelPendingAi();
+        } else {
+          _onBack(context, controller);
+        }
       },
       child: Scaffold(
         appBar: AppBar(
@@ -90,9 +106,15 @@ class LocalGameScreen extends ConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  statusText(game.result, game.turn),
+                  statusText(game.result, game.turn, humanMark: humanMark),
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
+                if (humanMark != null) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    humanMark == Mark.x ? 'Bạn: X · Máy: O' : 'Bạn: O · Máy: X',
+                  ),
+                ],
                 const SizedBox(height: 24),
                 Board3x3(
                   cells: game.cells,
