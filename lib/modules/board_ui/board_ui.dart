@@ -4,3 +4,4 @@
 library;
 
 export 'src/board_3x3.dart';
+export 'src/infinite_board.dart';

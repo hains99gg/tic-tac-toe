@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:tic_tac_toe/modules/game_core/game_core.dart';
 
 import 'classic_ai.dart';
+import 'infinite_ai.dart';
 
 /// Mức khó của máy (data-model §1.3). `local_play` export lại enum này.
 enum Difficulty { easy, medium, hard }
@@ -34,6 +35,5 @@ AiPlayer createAi(
   AiLimits limits = const AiLimits.time(Duration(milliseconds: 1000)),
 }) => switch (type) {
   BoardType.classic3x3 => ClassicAi(level, random),
-  // AI bàn vô hạn làm ở phase 4 (T-407 – T-410).
-  BoardType.infinite => throw UnimplementedError('AI bàn vô hạn: phase 4'),
+  BoardType.infinite => InfiniteAi(level, random, limits),
 };
