@@ -86,7 +86,7 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 | T-109 | Quay lại khi đang trong ván: `PopScope` + hộp xác nhận; đồng ý → màn chính, huỷ → không đổi gì | FR-001 AC3 | T-108 | 🪟 | [x] |
 | T-110 | Không lưu ván và không đụng mạng ở offline: state ván chỉ trong bộ nhớ, mở lại app vào màn chính; không import/khởi tạo Supabase ngoài module `online` | FR-004 AC4, AC6, FR-005 AC2, NFR-002 | T-108 | 🪟 | [x] |
 | T-111 | Chạy toàn bộ test + app trên iOS Simulator; sửa lỗi riêng iOS (safe area, vuốt quay lại với `PopScope`) | FR-001 AC3, NFR-001 | T-109, T-110, T-009 | 🍎 | [ ] |
-| P1-B9 | Converge phase 1 | FR-001, 002, 004, 005 | T-111 | 🍎 | [ ] |
+| P1-B9 | Converge phase 1 (`converge-report.md` lần 1: converged, 2026-12-10; T-111 chờ Mac, đối chiếu lại sau) | FR-001, 002, 004, 005 | T-111 | 🍎 | [x] |
 
 ## Phase 2 — Cài đặt, giao diện sáng/tối, âm thanh (ngày 3, sáng)
 
@@ -248,6 +248,7 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
    - Bấm "Ván mới" khi bàn còn trống (chưa ai đi): **không hỏi xác nhận**, vì không có gì để mất. Chỉ hỏi khi ván đang dở (đã có nước và chưa kết thúc).
    - Quay lại khi ván **đã kết thúc** (hoặc bàn còn trống): **về màn chính luôn, không hỏi**. Chỉ hỏi khi ván đang dở (FR-001 AC3).
    - Nếu Mon muốn khác, sửa spec rồi thêm test ở bước 7 phase sau.
+   - Bước 9 phase 1 (2026-12-10): ghi vào `converge-report.md` mục 3.1 (G1, G2) kèm đề xuất câu chữ cho spec v1.4.
 
 ## Nghi vấn về test
 
