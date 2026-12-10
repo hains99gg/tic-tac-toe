@@ -7,6 +7,6 @@ import 'app/app.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // NFR-009: chỉ màn dọc.
-  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  await SystemChrome.setPreferredOrientations(kSupportedOrientations);
   runApp(const ProviderScope(child: TicTacToeApp()));
 }
