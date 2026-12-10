@@ -2,8 +2,8 @@
 feature: 001-tic-tac-toe
 status: approved              # draft | clarifying | approved
 approved_by: Mon (PO)
-date: 2026-12-09
-version: 1.3
+date: 2026-12-10
+version: 1.4
 ---
 
 # Spec: App Tic-tac-toe (iOS + Android)
@@ -25,6 +25,7 @@ version: 1.3
 |---|---|
 | Quân | Ký hiệu X hoặc O đặt vào một ô |
 | Ván | Một lượt chơi từ bàn trống đến khi có kết quả |
+| Ván đang dở | Ván đã có ít nhất 1 quân trên bàn và chưa kết thúc. Bàn còn trống hoặc ván đã kết thúc thì không phải ván đang dở |
 | Phòng (room) | Không gian online cho đúng 2 người, vào bằng mã phòng |
 | Mã phòng | Chuỗi 6 ký tự chữ in hoa + số, bỏ các ký tự dễ nhầm (0/O, 1/I) |
 | Bàn vô hạn | Lưới ô không có biên; toạ độ ô là số nguyên (x, y) |
@@ -93,7 +94,7 @@ Mỗi AC có ít nhất 1 test tự động, tên test chứa mã, ví dụ `tes
 ### FR-001 — Màn hình chính chọn chế độ
 - **AC1** Given mở app, When màn hình chính hiện, Then thấy 3 lựa chọn: Đấu với máy, 2 người cùng máy, Chơi online; và nút Cài đặt.
 - **AC2** Given đã chọn Đấu với máy, 2 người cùng máy, hoặc Chơi online → **Tạo phòng**, When tiếp tục, Then được chọn loại bàn 3×3 hoặc Vô hạn trước khi vào ván. Người **Vào phòng** không chọn loại bàn: dùng loại bàn chủ phòng đã chọn, và màn ván online luôn hiện loại bàn của phòng.
-- **AC3** Given đang trong ván, When bấm quay lại, Then hỏi xác nhận rời ván; đồng ý thì về màn hình chính, **huỷ thì ở lại ván, không có gì thay đổi**. Ở chế độ online, hộp xác nhận nói rõ rời ván đang chơi là thua (FR-010 AC4). Chủ phòng bấm quay lại ở **màn chờ đối thủ** cũng được hỏi xác nhận; đồng ý thì rời phòng, phòng bị xoá ngay (FR-010 AC5), không tính thắng thua.
+- **AC3** Given **ván đang dở**, When bấm quay lại, Then hỏi xác nhận rời ván; đồng ý thì về màn hình chính, **huỷ thì ở lại ván, không có gì thay đổi**. Ở chế độ offline, Given bàn còn trống hoặc ván đã kết thúc, When bấm quay lại, Then về màn hình chính ngay, không hỏi. Ở chế độ online, hộp xác nhận nói rõ rời ván đang chơi là thua (FR-010 AC4). Chủ phòng bấm quay lại ở **màn chờ đối thủ** cũng được hỏi xác nhận; đồng ý thì rời phòng, phòng bị xoá ngay (FR-010 AC5), không tính thắng thua.
 
 ### FR-002 — Luật bàn 3×3
 - **AC1** Given bàn trống, When ván bắt đầu, Then lượt đầu là X.
@@ -120,7 +121,7 @@ Mỗi AC có ít nhất 1 test tự động, tên test chứa mã, ví dụ `tes
   - Đấu với máy: "Bạn thắng" / "Máy thắng" / "Hòa".
   - Online: "Bạn thắng" / "Bạn thua" / "Hòa".
 - **AC2** Given ván đã kết thúc, When bấm "Ván mới", Then bàn được xoá và bắt đầu ván mới cùng chế độ, cùng loại bàn; ở chế độ đấu máy giữ nguyên mức khó và bên đi trước đã chọn.
-- **AC3** Given đang chơi offline, When bấm "Ván mới" giữa chừng, Then hỏi xác nhận rồi mới xoá bàn; huỷ thì bàn giữ nguyên.
+- **AC3** Given **ván đang dở** ở chế độ offline, When bấm "Ván mới", Then hỏi xác nhận rồi mới xoá bàn; huỷ thì bàn giữ nguyên. Given bàn còn trống, When bấm "Ván mới", Then không hỏi, bàn vẫn trống.
 - **AC4** Chỉ hiển thị kết quả ván vừa xong (ai thắng). Không đếm số ván thắng, không lưu lịch sử.
 - **AC5** Given máy đang tính nước, When người chơi đồng ý "Ván mới" hoặc đồng ý rời ván, Then nước máy đang tính bị huỷ: không được đặt lên bàn nào và không phát âm thanh.
 - **AC6** Given đang chơi offline (đấu máy hoặc 2 người cùng máy), When tắt hẳn app rồi mở lại, Then app mở ở màn hình chính, ván cũ không được khôi phục.
@@ -298,6 +299,10 @@ Không có chức năng vào lại phòng: đã rời phòng (theo bất kỳ c�
 ### 2026-12-09 (v1.3, sau bước 6 Analyze)
 - **H:** Q1 của `analysis.md`: Flutter 3.50.2 (bản dự án ghim) tạo project với iOS deployment target 15.0, spec ghi iOS 13. Giữ 13 hay đổi? → **Đ:** Đổi lên **iOS 15** (Mon chọn 2026-12-09; app không lên store, chỉ chạy Simulator và máy của Mon). Thay câu trả lời Q9 phần iOS (ảnh hưởng: NFR-001)
 
+### 2026-12-10 (v1.4, sau bước 9 Converge phase 1)
+- **H:** G1 của `converge-report.md` phase 1: bấm "Ván mới" khi bàn còn trống có hỏi xác nhận không? → **Đ:** Không hỏi, vì không có gì để mất (ảnh hưởng: FR-004 AC3, thuật ngữ "Ván đang dở")
+- **H:** G2: bấm quay lại khi ván đã kết thúc hoặc bàn còn trống (offline) có hỏi xác nhận không? → **Đ:** Không hỏi, về màn hình chính ngay (ảnh hưởng: FR-001 AC3). Phần online giữ nguyên theo FR-010
+
 ## Lịch sử thay đổi
 
 | Version | Ngày | Thay đổi |
@@ -310,3 +315,4 @@ Không có chức năng vào lại phòng: đã rời phòng (theo bất kỳ c�
 | 1.1 | 2026-12-08 | Bước 2 Clarify lần 2, theo checklist bước 4 (`result: fail`) và câu trả lời C1–C10, B1–B16 của Mon (QA). **Thay đổi lớn:** bỏ vào lại phòng (FR-010 AC2); mất kết nối/ở nền/tắt app quá 60 giây = rời phòng = thua (FR-010 AC6–AC8); trạng thái offline hiện trong ≤ 15 giây (FR-010 AC1). Thêm thuật ngữ Mất kết nối, Rời phòng, Máy ảo chuẩn, Mạng chuẩn; chốt chữ thông báo (FR-004 AC1, FR-008 AC3, AC6); định nghĩa cách đo AI vô hạn (FR-007 AC3–AC6, AC8 mới); ngoại lệ kiểm tra tay âm thanh (NFR-008, FR-012); thêm AC: FR-003 AC9, FR-004 AC5–AC6, FR-008 AC9–AC10, FR-010 AC7–AC8, FR-011 AC4, FR-012 AC9, FR-015 AC3; thêm NFR-009 (chỉ màn dọc); mục 6 thêm 3 dòng; sửa thứ tự dòng 0.4/1.0 trong bảng này. **Mon (PO) duyệt v1.1 ngày 2026-12-08** (kể cả 4 điểm suy ra ở mục 8) |
 | 1.2 | 2026-12-08 | Bước 2 Clarify lần 3, theo checklist bước 4 lần 2 (`result: fail` nhỏ: S2, S3, S5) và câu trả lời D1–D8, E1–E5 của Mon (QA). **Chỉ thêm câu làm rõ, không đổi thiết kế, không thêm/bỏ AC:** chữ thông báo khi còn ở phòng cũ (FR-008 AC9); sai số mốc 60 giây, áp dụng cả màn chờ và cuộc gọi (§1.1, FR-010 AC6, AC7); ngưỡng tự ẩn "Đối thủ đang offline" và hành vi khi đối thủ offline (FR-010 AC1); server đếm tên gần đúng (FR-008 AC8); âm hòa 0,8–1,2 giây (FR-012 AC5); âm thắng/thua khi rời phòng (FR-012 AC3, AC4); xác nhận khi rời màn chờ (FR-001 AC3); nước đi mất phản hồi (FR-009 AC5); mục 6 thêm 1 dòng. Bản lưu v1.1: `archive/spec-v1.1.md`. **Mon (PO) duyệt v1.2 ngày 2026-12-08** |
 | 1.3 | 2026-12-09 | Theo bước 6 Analyze (Q1): NFR-001 đổi iOS tối thiểu từ 13 lên **15** cho khớp Flutter 3.50.2. Không đổi gì khác. Bản lưu v1.2: `archive/spec-v1.2.md`. **Mon (PO) duyệt ngày 2026-12-09** |
+| 1.4 | 2026-12-10 | Theo bước 9 Converge phase 1 (G1, G2): thêm thuật ngữ "Ván đang dở"; FR-001 AC3 và FR-004 AC3 chỉ hỏi xác nhận khi ván đang dở. Chỉ làm rõ chữ, khớp hành vi đã có ở bước 8 phase 1, không thêm AC. Test cho 2 trường hợp mới viết ở `P2-B7`. Bản lưu v1.3: `archive/spec-v1.3.md`. **Mon (PO) duyệt ngày 2026-12-10** |
