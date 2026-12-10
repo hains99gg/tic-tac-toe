@@ -8,6 +8,7 @@
 ## 1. `game_core` (Dart thuần, không import Flutter)
 
 ```dart
+enum GameMode { vsAi, localTwoPlayer, online }         // khai báo ở đây để `sound` dùng được; `local_play` export lại
 GameState GameState.initial(BoardType type);           // turn = Mark.x, cells rỗng, result = Ongoing
 MoveOutcome GameState.play(Cell cell);                 // không đổi state gốc
 sealed MoveOutcome = Accepted(GameState next) | Rejected(MoveRejection reason);
@@ -178,3 +179,4 @@ const List<DeviceOrientation> kSupportedOrientations = [DeviceOrientation.portra
 | 2026-12-08 | Bản đầu (theo spec v1.0) | Bước 3 lần 1 |
 | 2026-12-08 | AI: (0,0) chốt, cách đo Dễ/Trung bình/Khó; `LocalGameController.dispose` + `gameToken` huỷ nước máy; không lưu ván offline; `SoundPlayer.playSequence`; độ dài file đọc từ WAV; `displayNameLength` theo grapheme; `normalizeRoomCode` chỉ bỏ dấu cách và `-`; `OnlineRepository`: bỏ `watchOpponentOnline` (Presence), `heartbeat` trả `PresenceState`, thêm `fetchRoom`, `closeRoomChannel`, `joinRoom` không vào lại; thêm `OnlineGameController` (vòng đời app, heartbeat); mục 7 `app` khoá màn dọc | Spec v1.1: FR-004 AC5–AC6, FR-007 AC3–AC6, AC8, FR-008 AC6, AC8, FR-010, FR-012 AC9, FR-015 AC3, NFR-009 |
 | 2026-12-08 | Spec v1.2: ghi rõ âm thanh khi thắng/thua do rời phòng, không phát âm khi bị tính rời do mất kết nối; độ dài âm hòa 0,8–1,2 s lấy từ spec. Không đổi API | Spec v1.2: FR-012 AC3–AC5 (D4, D8, E4) |
+| 2026-12-10 | §1: `GameMode` chuyển vào `game_core` (`local_play` export lại, tên và giá trị không đổi) | Converge phase 2: `outcomeSound` của `sound` cần `GameMode`, plan §3.1 không cho `sound` phụ thuộc `local_play` |

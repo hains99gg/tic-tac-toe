@@ -73,7 +73,7 @@ Mỗi module chỉ gọi module khác qua API công khai (file `<module>.dart` e
 
 | Module | Nội dung | Được phụ thuộc vào | Flutter? |
 |---|---|---|---|
-| `game_core` | `Mark`, `Cell`, `BoardType`, `GameState`, luật 3×3 và vô hạn, kiểm tra thắng/hòa, giới hạn toạ độ | — | **Không** (Dart thuần) |
+| `game_core` | `Mark`, `Cell`, `BoardType`, `GameMode`, `GameState`, luật 3×3 và vô hạn, kiểm tra thắng/hòa, giới hạn toạ độ | — | **Không** (Dart thuần) |
 | `ai` | AI 3×3 (Dễ / Trung bình / Khó minimax), AI vô hạn (heuristic + alpha-beta có giới hạn thời gian) | `game_core` | **Không** |
 | `settings` | `AppSettings`, lưu/đọc bằng `shared_preferences`, kiểm tra tên hiển thị | — | Có |
 | `sound` | `SoundService` bọc `audioplayers`; hàm thuần `outcomeSound(...)` | `settings`, `game_core` | Có |
