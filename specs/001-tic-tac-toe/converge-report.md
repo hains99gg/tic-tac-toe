@@ -2,7 +2,7 @@
 feature: 001-tic-tac-toe
 phase: 2
 iteration: 1
-result: converged          # converged | gaps — trong phạm vi phase 2; phần chạy trên iOS (T-208) và nghe tay (NFR-008) còn chờ, xem mục 3
+result: converged          # converged | gaps — trong phạm vi phase 2; phần chạy trên iOS (T-208) còn chờ Mac, xem mục 3
 date: 2026-12-10
 spec_version: 1.4
 commit: b62ba6a (main, sau PR #12)
@@ -28,7 +28,8 @@ Các AC phase 1 được chạy lại cùng bộ test (không đổi kết quả
 - Test đã bị sửa so với bản khóa: **không**.
   - Test phase 2 khoá ở PR #11 (merge `b15ecb8`). `git diff --stat b15ecb8 b62ba6a -- test/ integration_test/` cho kết quả rỗng: PR #12 không đụng `test/`.
   - PR #11 chỉ **thêm** 9 file (1656 dòng thêm, 0 dòng xoá), không sửa file test phase 1 nào (`git diff --stat 4598346 b15ecb8 -- test/`).
-- Kiểm tra tay: Mon chạy app phase 2 trên **Android Emulator** (2026-12-10). Chưa chạy trên iOS (T-208, cần Mac). Phần nghe tay của NFR-008 chưa ghi kết quả (mục 3).
+- Kiểm tra tay: Mon chạy app phase 2 trên **Android Emulator** (2026-12-10). Chưa chạy trên iOS (T-208, cần Mac).
+- Nghe tay (NFR-008): **Mon nghe 4 âm thanh và chấp nhận** ("Tôi thấy âm thanh đã ổn rồi", 2026-12-10). Phần cảm nhận của FR-012 AC1, AC3, AC4, AC5 coi là đạt. Còn chờ máy thật: trễ ≤ 100 ms (AC1) và nút im lặng iPhone (AC6), xem mục 3.
 
 ## 2. Đối chiếu từng yêu cầu
 
@@ -36,11 +37,11 @@ Các AC phase 1 được chạy lại cùng bộ test (không đổi kết quả
 
 | Yêu cầu | Đã đáp ứng | Bằng chứng (file / test) | Ghi chú |
 |---|---|---|---|
-| FR-012 AC1 | [x] (2 người cùng máy; phần đo được) | `local_play/src/local_game_controller.dart` `_playMoveSound` chỉ gọi khi `Accepted`; `sound/src/audio_sound_player.dart` (`AudioPool` lowLatency, nạp sẵn ở `main.dart` `warmUp()`); `local_play/two_player_sound_test.dart` → `test_FR_012_AC1_moi_quan_dat_thanh_cong_phat_place_dung_1_lan`, `…_cham_dup_nhanh_vao_o_trong_chi_1_place`, `…_khong_phat_am_khi_dieu_huong_va_van_moi` | Kiểm tra tay (tiếng gỗ, trễ ≤ 100 ms): chưa ghi, mục 3. Quân của máy: phase 3; của đối thủ online: phase 5 |
+| FR-012 AC1 | [x] (2 người cùng máy; phần đo được) | `local_play/src/local_game_controller.dart` `_playMoveSound` chỉ gọi khi `Accepted`; `sound/src/audio_sound_player.dart` (`AudioPool` lowLatency, nạp sẵn ở `main.dart` `warmUp()`); `local_play/two_player_sound_test.dart` → `test_FR_012_AC1_moi_quan_dat_thanh_cong_phat_place_dung_1_lan`, `…_cham_dup_nhanh_vao_o_trong_chi_1_place`, `…_khong_phat_am_khi_dieu_huong_va_van_moi` | Kiểm tra tay tiếng gỗ: Mon chấp nhận (mục 1); trễ ≤ 100 ms trên máy thật: mục 3. Quân của máy: phase 3; của đối thủ online: phase 5 |
 | FR-012 AC2 | [x] | `tapCell` nhánh `Rejected` không gọi âm; `test_FR_012_AC2_cham_o_da_co_quan_khong_phat_am`, `…_van_da_ket_thuc_cham_o_trong_khong_phat_am`, `…_sau_khi_hoa_cham_lai_o_khong_phat_am` | Đóng phần "không phát âm" để ngỏ ở FR-002 AC2 của phase 1 |
-| FR-012 AC3 | [x] (phần đo được) | `sound/src/sound_effect.dart` `outcomeSound`; `assets/sounds/win.wav` 1,5 s; `sound/outcome_sound_test.dart` (6 test `test_FR_012_AC3_…` cho 2 người, đấu máy, online kể cả đối thủ đầu hàng/rời); `sound/sound_assets_test.dart` → `test_FR_012_AC3_file_win_dai_1_den_2_giay`, `…_du_4_file_wav_PCM`, `…_file_duoc_khai_bao_trong_pubspec_assets`; `test_FR_012_AC3_2_nguoi_O_thang_cung_phat_win` | `outcomeSound` đã đúng cho mọi chế độ; nối vào đấu máy: phase 3, online: phase 5. Kiểm tra tay "vui vẻ": mục 3 |
-| FR-012 AC4 | [x] (phần đo được) | `outcomeSound` trả `lose` khi `winner != mySide`; `lose.wav` 1,6 s; `test_FR_012_AC4_dau_may_may_thang_phat_lose`, `…_online_doi_thu_thang_phat_lose`, `…_online_minh_dau_hang_hoac_tu_roi_phat_lose`, `…_2_nguoi_cung_may_khong_bao_gio_phat_lose`, `…_file_lose_dai_1_den_2_giay`, `…_file_lose_khac_file_win` | Không phát âm khi bị tính rời do mất kết nối: phase 5 (controller online). Kiểm tra tay "buồn": mục 3 |
-| FR-012 AC5 | [x] (phần đo được) | `outcomeSound` → `draw` ở mọi chế độ; `draw.wav` 1,0 s; `test_FR_012_AC5_hoa_phat_draw_o_moi_che_do_va_moi_ben`, `…_am_hoa_khac_am_thang_va_thua`, `…_file_draw_dai_0_8_den_1_2_giay`, `…_file_draw_khac_file_win_va_lose`, `…_hoa_phat_place_roi_draw` | Kiểm tra tay "trung tính": mục 3 |
+| FR-012 AC3 | [x] (phần đo được) | `sound/src/sound_effect.dart` `outcomeSound`; `assets/sounds/win.wav` 1,5 s; `sound/outcome_sound_test.dart` (6 test `test_FR_012_AC3_…` cho 2 người, đấu máy, online kể cả đối thủ đầu hàng/rời); `sound/sound_assets_test.dart` → `test_FR_012_AC3_file_win_dai_1_den_2_giay`, `…_du_4_file_wav_PCM`, `…_file_duoc_khai_bao_trong_pubspec_assets`; `test_FR_012_AC3_2_nguoi_O_thang_cung_phat_win` | `outcomeSound` đã đúng cho mọi chế độ; nối vào đấu máy: phase 3, online: phase 5. Kiểm tra tay "vui vẻ": Mon chấp nhận (mục 1) |
+| FR-012 AC4 | [x] (phần đo được) | `outcomeSound` trả `lose` khi `winner != mySide`; `lose.wav` 1,6 s; `test_FR_012_AC4_dau_may_may_thang_phat_lose`, `…_online_doi_thu_thang_phat_lose`, `…_online_minh_dau_hang_hoac_tu_roi_phat_lose`, `…_2_nguoi_cung_may_khong_bao_gio_phat_lose`, `…_file_lose_dai_1_den_2_giay`, `…_file_lose_khac_file_win` | Không phát âm khi bị tính rời do mất kết nối: phase 5 (controller online). Kiểm tra tay "buồn": Mon chấp nhận (mục 1) |
+| FR-012 AC5 | [x] (phần đo được) | `outcomeSound` → `draw` ở mọi chế độ; `draw.wav` 1,0 s; `test_FR_012_AC5_hoa_phat_draw_o_moi_che_do_va_moi_ben`, `…_am_hoa_khac_am_thang_va_thua`, `…_file_draw_dai_0_8_den_1_2_giay`, `…_file_draw_khac_file_win_va_lose`, `…_hoa_phat_place_roi_draw` | Kiểm tra tay "trung tính": Mon chấp nhận (mục 1) |
 | FR-012 AC6 | [x] (phần đo được) | `audioContextForPlatform()`: iOS `ambient`, Android `isSpeakerphoneOn: false`, `audioFocus: none`; `test_FR_012_AC6_ios_dung_category_ambient`, `test_FR_012_AC6_android_khong_ep_phat_qua_loa_ngoai` | Nút im lặng trên iPhone thật: kiểm tra tay (T-208/T-523), mục 3 |
 | FR-012 AC7 | [x] | Không có `HapticFeedback`/vibrate trong `lib/` (grep rỗng); `test_FR_012_AC7_ca_van_khong_goi_rung`, `…_cai_dat_khong_co_lua_chon_rung` | |
 | FR-012 AC8 | [x] | `assets/sounds/CREDITS.md` ghi nguồn + CC0 1.0 cho từng file; `test_FR_012_AC8_co_CREDITS_ghi_nguon_va_CC0_cho_tung_file` | File tự tổng hợp bằng `tool/generate_sounds.py` thay vì Kenney/Freesound (mục 4). Spec chỉ đòi CC0 hoặc tương đương và ghi nguồn: đạt |
@@ -61,7 +62,7 @@ Các AC phase 1 được chạy lại cùng bộ test (không đổi kết quả
 | NFR-001 | [~] | như phase 1; Mon chạy phase 2 trên Android Emulator | iOS Simulator: T-111, T-208 chờ Mac |
 | NFR-003 | [x] (phase 2) | Chỉ thêm `shared_preferences`, `audioplayers` (miễn phí, đã có trong plan §4); âm thanh CC0 | |
 | NFR-006 | [x] | `GameMode` chuyển vào `game_core/src/types.dart` là enum Dart thuần; `test_NFR_006_…` vẫn xanh | |
-| NFR-008 | [~] | Mỗi AC phase 2 có ≥ 1 test tên chứa mã (bảng trên, 75 test); test khoá ở PR #11, không bị sửa (mục 1) | **Phần nghe tay** (cảm nhận AC1, AC3–AC5; trễ ≤ 100 ms; nút im lặng AC6) chưa ghi kết quả. Spec cho phép làm 1 lần trên máy thật: dự kiến T-208 / T-523 |
+| NFR-008 | [x] (phase 2, trừ phần máy thật) | Mỗi AC phase 2 có ≥ 1 test tên chứa mã (bảng trên, 75 test); test khoá ở PR #11, không bị sửa (mục 1) | Nghe tay cảm nhận AC1, AC3–AC5: Mon chấp nhận (mục 1). Trễ ≤ 100 ms và nút im lặng AC6 trên máy thật: T-208 / T-523 |
 | FR-002, FR-005 | — | không đổi ở phase 2 | |
 | FR-003, FR-006 – FR-011, NFR-002, NFR-004, NFR-005, NFR-007 | — | phase 3–5 | Ngoài phạm vi phase 2 |
 
@@ -70,7 +71,8 @@ Các AC phase 1 được chạy lại cùng bộ test (không đổi kết quả
 Không có AC nào của phase 2 bị thiếu code hoặc test đỏ. Còn lại, đều không chặn sang phase 3:
 
 - [ ] **T-208 (iOS, chờ Mac):** chạy app trên iOS Simulator; âm thanh phát được; theme đổi theo hệ thống khi app đang mở (FR-014 AC2); nút im lặng (FR-012 AC6, kiểm tra tay). Gộp với T-111 của phase 1.
-- [ ] **Nghe tay NFR-008 (Mon):** nghe 4 file trên máy thật hoặc máy ảo và ghi nhận xét: `place` có giống tiếng quân gỗ không, có trễ thấy rõ không; `win` vui, `lose` buồn, `draw` trung tính. Đây là ngoại lệ kiểm tra tay của spec, ghi vào lần converge sau (P3-B9 hoặc T-523). Nếu không đạt, thay file (mục dưới).
+- [x] **Nghe tay NFR-008 (Mon), phần cảm nhận:** Mon nghe và chấp nhận 4 âm (2026-12-10), giữ file tự tổng hợp.
+- [ ] **NFR-008 trên máy thật:** trễ ≤ 100 ms của tiếng đặt quân (FR-012 AC1), gộp vào T-523.
 - [ ] **Rủi ro khi thay file âm thanh:** `AudioSoundPlayer._lengths` ghi cứng độ dài từng file (place 140 ms) để chờ giữa 2 âm của FR-012 AC9. Nếu thay `place.wav` bằng file Kenney/Freesound dài hơn mà không sửa `_lengths`, âm kết quả có thể chồng lên tiếng đặt quân; test hiện tại không bắt được vì dùng `SoundPlayer` giả. Khi thay file: sửa `_lengths` cùng lúc (hoặc đọc độ dài từ header WAV như contract §5 gợi ý).
 - [ ] **Dọn nhỏ (không ảnh hưởng hành vi):** `game_core/src/types.dart` dòng chú thích "Lý do ván kết thúc bằng thắng thua." đang nằm trên `GameMode` thay vì trên `EndReason` (lệch khi chèn `GameMode`). Sửa kèm task đầu tiên của phase 3 động tới `game_core`.
 
@@ -93,7 +95,7 @@ Còn lại từ phase 1 (theo dõi tiếp): `showComingSoon` cho Đấu với m�
 **converged (phase 2).** Mọi AC Must thuộc phase 2 có code và test, 174/174 test xanh, test khoá không bị sửa. Không có thay đổi nào cần sửa spec. Điều kiện đi kèm, không chặn sang phase 3:
 
 1. T-208 (iOS) chờ Mac, gộp với T-111.
-2. Nghe tay NFR-008 ghi ở lần converge sau.
+2. Mon đã nghe và chấp nhận âm thanh; trễ ≤ 100 ms trên máy thật kiểm tra ở T-523.
 3. Khi thay file âm thanh, sửa `_lengths` theo (mục 3).
 
 Bước tiếp theo: `P3-B7` (test phase 3, đấu máy 3×3).

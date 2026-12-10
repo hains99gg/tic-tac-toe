@@ -101,7 +101,7 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 | T-206 | Hàm thuần `outcomeSound(...)` cho mọi chế độ (2 người: ai thắng cũng `win`; đấu máy/online: thắng `win`, thua `lose`; hòa `draw`) | FR-012 AC3–AC5 | P2-B7 (∥ T-205) | 🪟 || [x] |
 | T-207 | Nối âm thanh vào `LocalGameController`: quân được chấp nhận → `place`; bị từ chối → không âm; nước kết thúc ván → `playSequence([place, outcome])` | FR-012 AC1, AC2, AC9 | T-205, T-206, T-104 | 🪟 || [x] |
 | T-208 | iOS: kiểm tra âm thanh phát được, theme đổi theo hệ thống khi app đang mở; nghe thử 4 file và ghi nhận xét (dùng cho kiểm tra tay ở T-523) | FR-012 AC6, FR-014 AC2, NFR-008 | T-203, T-207 | 🍎 | [ ] |
-| P2-B9 | Converge phase 2 (`converge-report.md` lần 1: converged, 174/174 xanh, 2026-12-10; T-208 chờ Mac, nghe tay NFR-008 ghi ở lần converge sau; báo cáo phase 1 chuyển sang `archive/converge-report-phase1.md`) | FR-012 – FR-015 (phần phase 2) | T-208 | 🍎 | [x] |
+| P2-B9 | Converge phase 2 (`converge-report.md` lần 1: converged, 174/174 xanh, 2026-12-10; T-208 chờ Mac; Mon nghe và chấp nhận 4 âm; báo cáo phase 1 chuyển sang `archive/converge-report-phase1.md`) | FR-012 – FR-015 (phần phase 2) | T-208 | 🍎 | [x] |
 
 ## Phase 3 — Đấu với máy 3×3 → v0.1 (ngày 3, chiều + tối)
 
