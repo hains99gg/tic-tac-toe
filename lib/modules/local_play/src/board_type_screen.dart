@@ -9,9 +9,16 @@ import 'local_game_screen.dart';
 import 'models.dart';
 
 class BoardTypeScreen extends StatelessWidget {
-  const BoardTypeScreen({super.key, required this.mode});
+  const BoardTypeScreen({
+    super.key,
+    required this.mode,
+    required this.onOpenSettings,
+  });
 
   final GameMode mode;
+
+  /// Mở màn Cài đặt, chuyển tiếp cho màn ván.
+  final void Function(BuildContext context) onOpenSettings;
 
   void _choose(BuildContext context, BoardType type) {
     // Phase 1 chỉ có 2 người cùng máy trên bàn 3×3.
@@ -25,6 +32,7 @@ class BoardTypeScreen extends StatelessWidget {
       MaterialPageRoute<void>(
         builder: (_) => LocalGameScreen(
           config: LocalGameConfig(mode: mode, boardType: type),
+          onOpenSettings: onOpenSettings,
         ),
       ),
     );

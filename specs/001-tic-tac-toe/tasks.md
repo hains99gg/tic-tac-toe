@@ -93,13 +93,13 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 | ID | Mô tả | Yêu cầu | Phụ thuộc | Máy | Trạng thái |
 |---|---|---|---|---|---|
 | P2-B7 | Bước 7 phase 2: test theo bảng "AC theo phase" (gồm G1, G2 của spec v1.4), điểm bám mới ở `test/helpers/ui_hooks_p2.dart`; Mon duyệt → khoá | (bảng trên) | P1-B9 | 🍎 | [x] |
-| T-201 | `settings`: `AppSettings`, `ThemePreference`, `SettingsRepository` dùng `shared_preferences` với khoá `settings.sound_on`, `settings.theme`, `settings.display_name`; đọc lỗi/sai kiểu → mặc định | FR-013 AC1, AC3, FR-014 AC1, AC3 | P2-B7 | 🪟 | [ ] |
-| T-202 | Provider cài đặt; `MaterialApp.themeMode` theo `themePreference`; `ColorScheme.fromSeed` sáng/tối; màu chữ và quân X/O tương phản ≥ 4.5:1 | FR-014 AC1–AC4 | T-201 | 🪟 | [ ] |
-| T-203 | Màn Cài đặt: công tắc Âm thanh, chọn Giao diện (3 lựa chọn), ô Tên hiển thị (lưu); mở bằng `Navigator.push` từ màn chính và màn ván, không mất ván | FR-015 AC1, AC2, FR-013 AC2 | T-202, T-108 | 🪟 | [ ] |
-| T-204 | Chọn 4 file WAV CC0 (Kenney.nl hoặc Freesound lọc CC0): `place` ngắn (tiếng quân gỗ gõ bàn), `win`, `lose` dài 1–2 s, `draw` dài 0,8–1,2 s; cắt bằng công cụ miễn phí nếu cần; ghi nguồn + giấy phép vào `assets/sounds/CREDITS.md`; khai báo assets | FR-012 AC3–AC5, AC8 | P2-B7 (∥ T-201…T-203) | 🪟 | [ ] |
-| T-205 | `sound`: `SoundEffect`, `SoundPlayer`, `SoundService` bọc `audioplayers` (`AudioPool` cho `place`, nạp sẵn khi mở app); đọc công tắc mỗi lần phát; bắt lỗi không làm app hỏng; audio context iOS `ambient`; `playSequence` phát nối tiếp; không rung | FR-012 AC1, AC6, AC7, AC9, FR-013 AC1–AC2 | T-201, T-204 | 🪟 | [ ] |
-| T-206 | Hàm thuần `outcomeSound(...)` cho mọi chế độ (2 người: ai thắng cũng `win`; đấu máy/online: thắng `win`, thua `lose`; hòa `draw`) | FR-012 AC3–AC5 | P2-B7 (∥ T-205) | 🪟 | [ ] |
-| T-207 | Nối âm thanh vào `LocalGameController`: quân được chấp nhận → `place`; bị từ chối → không âm; nước kết thúc ván → `playSequence([place, outcome])` | FR-012 AC1, AC2, AC9 | T-205, T-206, T-104 | 🪟 | [ ] |
+| T-201 | `settings`: `AppSettings`, `ThemePreference`, `SettingsRepository` dùng `shared_preferences` với khoá `settings.sound_on`, `settings.theme`, `settings.display_name`; đọc lỗi/sai kiểu → mặc định | FR-013 AC1, AC3, FR-014 AC1, AC3 | P2-B7 | 🪟 || [x] |
+| T-202 | Provider cài đặt; `MaterialApp.themeMode` theo `themePreference`; `ColorScheme.fromSeed` sáng/tối; màu chữ và quân X/O tương phản ≥ 4.5:1 | FR-014 AC1–AC4 | T-201 | 🪟 || [x] |
+| T-203 | Màn Cài đặt: công tắc Âm thanh, chọn Giao diện (3 lựa chọn), ô Tên hiển thị (lưu); mở bằng `Navigator.push` từ màn chính và màn ván, không mất ván | FR-015 AC1, AC2, FR-013 AC2 | T-202, T-108 | 🪟 || [x] |
+| T-204 | Chọn 4 file WAV CC0 (Kenney.nl hoặc Freesound lọc CC0): `place` ngắn (tiếng quân gỗ gõ bàn), `win`, `lose` dài 1–2 s, `draw` dài 0,8–1,2 s; cắt bằng công cụ miễn phí nếu cần; ghi nguồn + giấy phép vào `assets/sounds/CREDITS.md`; khai báo assets | FR-012 AC3–AC5, AC8 | P2-B7 (∥ T-201…T-203) | 🪟 || [x] |
+| T-205 | `sound`: `SoundEffect`, `SoundPlayer`, `SoundService` bọc `audioplayers` (`AudioPool` cho `place`, nạp sẵn khi mở app); đọc công tắc mỗi lần phát; bắt lỗi không làm app hỏng; audio context iOS `ambient`; `playSequence` phát nối tiếp; không rung | FR-012 AC1, AC6, AC7, AC9, FR-013 AC1–AC2 | T-201, T-204 | 🪟 || [x] |
+| T-206 | Hàm thuần `outcomeSound(...)` cho mọi chế độ (2 người: ai thắng cũng `win`; đấu máy/online: thắng `win`, thua `lose`; hòa `draw`) | FR-012 AC3–AC5 | P2-B7 (∥ T-205) | 🪟 || [x] |
+| T-207 | Nối âm thanh vào `LocalGameController`: quân được chấp nhận → `place`; bị từ chối → không âm; nước kết thúc ván → `playSequence([place, outcome])` | FR-012 AC1, AC2, AC9 | T-205, T-206, T-104 | 🪟 || [x] |
 | T-208 | iOS: kiểm tra âm thanh phát được, theme đổi theo hệ thống khi app đang mở; nghe thử 4 file và ghi nhận xét (dùng cho kiểm tra tay ở T-523) | FR-012 AC6, FR-014 AC2, NFR-008 | T-203, T-207 | 🍎 | [ ] |
 | P2-B9 | Converge phase 2 | FR-012 – FR-015 (phần phase 2) | T-208 | 🍎 | [ ] |
 
@@ -249,6 +249,12 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
    - Quay lại khi ván **đã kết thúc** (hoặc bàn còn trống): **về màn chính luôn, không hỏi**. Chỉ hỏi khi ván đang dở (FR-001 AC3).
    - Nếu Mon muốn khác, sửa spec rồi thêm test ở bước 7 phase sau.
    - Bước 9 phase 1 (2026-12-10): ghi vào `converge-report.md` mục 3.1 (G1, G2). **Mon chọn đưa vào spec v1.4** (2026-12-10); test thêm ở `P2-B7` (bảng "AC theo phase").
+
+5. **Bước 8 phase 2 (2026-12-10): 3 chỗ làm khác tasks/plan, chờ Mon xem.**
+   - **File âm thanh (T-204):** máy làm việc của bước 8 không vào được Kenney.nl/Freesound (mạng chặn), nên 4 file WAV được **tự tổng hợp** bằng `tool/generate_sounds.py` (chỉ dùng toán, CC0 1.0), ghi ở `assets/sounds/CREDITS.md`. Đạt độ dài và định dạng test yêu cầu. Mon nghe thử; muốn thay bằng file Kenney/Freesound thì giữ đúng tên file và độ dài, sửa dòng tương ứng trong `CREDITS.md`.
+   - **`GameMode` chuyển vào `game_core`** (`local_play` vẫn export lại như cũ): `outcomeSound` của `sound` cần `GameMode`, mà plan §3.1 không cho `sound` phụ thuộc `local_play`.
+   - **Nút Cài đặt ở màn ván** nhận callback từ `app` (giống màn chính), vì plan §3.1 không cho `local_play` phụ thuộc `settings`.
+   - T-208 (kiểm tra iOS, nghe thử) chưa làm: cần Mac/iPhone.
 
 ## Nghi vấn về test
 

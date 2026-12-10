@@ -13,7 +13,10 @@ class HomeScreen extends StatelessWidget {
 
   void _openBoardType(BuildContext context, GameMode mode) {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => BoardTypeScreen(mode: mode)),
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            BoardTypeScreen(mode: mode, onOpenSettings: onOpenSettings),
+      ),
     );
   }
 

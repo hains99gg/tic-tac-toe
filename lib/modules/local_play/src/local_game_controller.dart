@@ -1,8 +1,8 @@
-// Controller ván offline (T-104). Phase 1 chỉ có `localTwoPlayer`;
-// AI và âm thanh nối vào ở phase 2–3.
+// Controller ván offline (T-104). Âm thanh nối vào ở T-207; AI ở phase 3.
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tic_tac_toe/modules/game_core/game_core.dart';
+import 'package:tic_tac_toe/modules/sound/sound.dart';
 
 import 'models.dart';
 
@@ -22,16 +22,37 @@ class LocalGameController extends Notifier<LocalGameView> {
   LocalGameView build() =>
       LocalGameView(state: GameState.initial(config.boardType));
 
-  /// Đặt quân của người có lượt. Nước không hợp lệ thì không đổi gì
-  /// (FR-002 AC2, AC5).
+  /// Đặt quân của người có lượt. Nước không hợp lệ thì không đổi gì và
+  /// không phát âm (FR-002 AC2, AC5, FR-012 AC2).
   void tapCell(Cell cell) {
     if (state.inputLocked) return;
     switch (state.state.play(cell)) {
       case Accepted(:final next):
         state = LocalGameView(state: next);
+        _playMoveSound(next.result);
       case Rejected():
         break;
     }
+  }
+
+  /// Nước thường → `place`; nước kết thúc ván → `place` rồi âm kết quả, phát
+  /// nối tiếp trong một lời gọi (FR-012 AC1, AC9).
+  void _playMoveSound(GameResult result) {
+    final sound = ref.read(soundPlayerProvider);
+    if (result is Ongoing) {
+      sound.play(SoundEffect.place);
+      return;
+    }
+    sound.playSequence([
+      SoundEffect.place,
+      outcomeSound(
+        result: result,
+        mode: config.mode,
+        mySide: config.mode == GameMode.localTwoPlayer
+            ? null
+            : config.humanMark,
+      ),
+    ]);
   }
 
   /// Bắt đầu ván mới cùng chế độ, cùng loại bàn. UI hỏi xác nhận trước nếu
