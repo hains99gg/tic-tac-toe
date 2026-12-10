@@ -63,7 +63,7 @@ create policy moves_select_players on public.moves
     where r.id = room_id and (select auth.uid()) in (r.host_id, r.guest_id)
   ));
 
-revoke all on public.player_presence from anon, authenticated;
+revoke insert, update, delete, truncate, references, trigger on public.player_presence from anon, authenticated;
 revoke insert, update, delete, truncate, references, trigger on public.rooms, public.moves from anon, authenticated;
 
 -- Hằng số (realtime.md §3.1)
@@ -214,7 +214,7 @@ begin
   end if;
 end $$;
 
-create function public.create_room(p_board_type text, p_name text) returns jsonb
+create function public._rpc_create_room(p_board_type text, p_name text) returns jsonb
 language plpgsql security definer
 set search_path = ''
 as $$
@@ -252,7 +252,7 @@ begin
   return public._room_json(r);
 end $$;
 
-create function public.join_room(p_code text, p_name text) returns jsonb
+create function public._rpc_join_room(p_code text, p_name text) returns jsonb
 language plpgsql security definer
 set search_path = ''
 as $$
@@ -288,9 +288,9 @@ end $$;
 create function public._is_player(r public.rooms) returns boolean
 language sql stable
 set search_path = ''
-as $$ select auth.uid() is not null and auth.uid() in (r.host_id, r.guest_id) $$;
+as $$ select coalesce(auth.uid() = r.host_id, false) or coalesce(auth.uid() = r.guest_id, false) $$;
 
-create function public.make_move(p_room_id uuid, p_x int, p_y int, p_expected_seq int)
+create function public._rpc_make_move(p_room_id uuid, p_x int, p_y int, p_expected_seq int)
 returns jsonb
 language plpgsql security definer
 set search_path = ''
@@ -370,7 +370,7 @@ begin
   return public._room_json(r);
 end $$;
 
-create function public.resign(p_room_id uuid) returns jsonb
+create function public._rpc_resign(p_room_id uuid) returns jsonb
 language plpgsql security definer
 set search_path = ''
 as $$
@@ -386,7 +386,7 @@ begin
   return public._room_json(r);
 end $$;
 
-create function public.request_rematch(p_room_id uuid) returns jsonb
+create function public._rpc_request_rematch(p_room_id uuid) returns jsonb
 language plpgsql security definer
 set search_path = ''
 as $$
@@ -433,7 +433,7 @@ begin
   perform public.remove_player(p_room_id, auth.uid());
 end $$;
 
-create function public.heartbeat(p_room_id uuid) returns jsonb
+create function public._rpc_heartbeat(p_room_id uuid) returns jsonb
 language plpgsql security definer
 set search_path = ''
 as $$
@@ -449,6 +449,124 @@ begin
     'status', r.status, 'game_no', r.game_no, 'move_count', r.move_count,
     'opponent_in_room', opp is not null,
     'opponent_online', opp is not null and seen is not null and now() - seen <= public.t_off());
+end $$;
+
+-- Lỗi nghiệp vụ trả về HTTP 400 mà KHÔNG rollback (PostgREST: response.status),
+-- để việc hết hạn lười (§0) đã ghi vẫn được giữ khi RPC báo lỗi, ví dụ
+-- join_room xoá phòng của chủ phòng đã im 65 s rồi trả ROOM_NOT_FOUND.
+-- PostgrestException.message phía client = mã lỗi, như khi `raise exception`.
+create function public._err(p_code text) returns jsonb
+language plpgsql
+set search_path = ''
+as $$
+begin
+  perform set_config('response.status', '400', true);
+  return jsonb_build_object('code', 'P0001', 'message', p_code,
+                            'details', null, 'hint', null);
+end $$;
+
+-- Bước §0 tách riêng, chạy ngoài khối bắt lỗi nên luôn được commit:
+-- hết hạn phòng hiện tại của người gọi và phòng đích (theo id hoặc mã).
+create function public._pre_expire(p_room_id uuid, p_code text) returns void
+language plpgsql
+set search_path = ''
+as $$
+declare me uuid := auth.uid(); rid uuid; target uuid := p_room_id;
+begin
+  if me is not null then
+    select room_id into rid from public.player_presence where user_id = me;
+    if rid is not null then
+      perform 1 from public.rooms where id = rid for update;
+      if found then perform public.expire_stale_players(rid); end if;
+    end if;
+  end if;
+  if p_code is not null then
+    select id into target from public.rooms
+     where code = public.normalize_room_code(p_code);
+  end if;
+  if target is not null and target is distinct from rid then
+    perform 1 from public.rooms where id = target for update;
+    if found then perform public.expire_stale_players(target); end if;
+  end if;
+end $$;
+
+create function public.create_room(p_board_type text, p_name text) returns jsonb
+language plpgsql security definer
+set search_path = ''
+as $$
+begin
+  perform public._pre_expire(null, null);
+  begin
+    return public._rpc_create_room(p_board_type, p_name);
+  exception when sqlstate 'P0001' then
+    return public._err(sqlerrm);
+  end;
+end $$;
+
+create function public.join_room(p_code text, p_name text) returns jsonb
+language plpgsql security definer
+set search_path = ''
+as $$
+begin
+  perform public._pre_expire(null, p_code);
+  begin
+    return public._rpc_join_room(p_code, p_name);
+  exception when sqlstate 'P0001' then
+    return public._err(sqlerrm);
+  end;
+end $$;
+
+create function public.make_move(p_room_id uuid, p_x int, p_y int, p_expected_seq int)
+returns jsonb
+language plpgsql security definer
+set search_path = ''
+as $$
+begin
+  perform public._pre_expire(p_room_id, null);
+  begin
+    return public._rpc_make_move(p_room_id, p_x, p_y, p_expected_seq);
+  exception when sqlstate 'P0001' then
+    return public._err(sqlerrm);
+  end;
+end $$;
+
+create function public.resign(p_room_id uuid) returns jsonb
+language plpgsql security definer
+set search_path = ''
+as $$
+begin
+  perform public._pre_expire(p_room_id, null);
+  begin
+    return public._rpc_resign(p_room_id);
+  exception when sqlstate 'P0001' then
+    return public._err(sqlerrm);
+  end;
+end $$;
+
+create function public.request_rematch(p_room_id uuid) returns jsonb
+language plpgsql security definer
+set search_path = ''
+as $$
+begin
+  perform public._pre_expire(p_room_id, null);
+  begin
+    return public._rpc_request_rematch(p_room_id);
+  exception when sqlstate 'P0001' then
+    return public._err(sqlerrm);
+  end;
+end $$;
+
+create function public.heartbeat(p_room_id uuid) returns jsonb
+language plpgsql security definer
+set search_path = ''
+as $$
+begin
+  perform public._pre_expire(p_room_id, null);
+  begin
+    return public._rpc_heartbeat(p_room_id);
+  exception when sqlstate 'P0001' then
+    return public._err(sqlerrm);
+  end;
 end $$;
 
 -- Quyền: client chỉ gọi 7 RPC.
@@ -478,5 +596,14 @@ revoke execute on function public._check_not_in_room() from public, anon, authen
 revoke execute on function public._is_player(public.rooms) from public, anon, authenticated;
 revoke execute on function public.t_off() from public, anon, authenticated;
 revoke execute on function public.t_leave() from public, anon, authenticated;
+
+revoke execute on function public._rpc_create_room(text, text) from public, anon, authenticated;
+revoke execute on function public._rpc_join_room(text, text) from public, anon, authenticated;
+revoke execute on function public._rpc_make_move(uuid, int, int, int) from public, anon, authenticated;
+revoke execute on function public._rpc_resign(uuid) from public, anon, authenticated;
+revoke execute on function public._rpc_request_rematch(uuid) from public, anon, authenticated;
+revoke execute on function public._rpc_heartbeat(uuid) from public, anon, authenticated;
+revoke execute on function public._err(text) from public, anon, authenticated;
+revoke execute on function public._pre_expire(uuid, text) from public, anon, authenticated;
 
 alter publication supabase_realtime add table public.rooms;
