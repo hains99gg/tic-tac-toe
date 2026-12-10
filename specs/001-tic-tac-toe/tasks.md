@@ -268,4 +268,5 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 
 > Bước 8 ghi vào đây nếu nghi test sai (không được sửa test).
 
-(chưa có)
+1. **`test_FR_010_AC6_ca_2_im_65_giay_cron_xoa_phong_khong_ket_qua` có thể chập chờn (phase 5).** Test lùi `last_seen_at` của 2 người bằng 2 lệnh riêng rồi gọi `cleanup_stale_rooms()` và đòi kết quả ≥ 2. Nếu job `pg_cron` mỗi phút trên `ttt-test` chạy đúng lúc giữa 2 lệnh, cron gỡ người thứ nhất trước, lời gọi của test chỉ đếm được 1. Gặp 1 lần trong lượt chạy đầy đủ thứ 2 ngày 2026-12-10; chạy lại riêng file 2 lần đều xanh; trên Postgres local (không có cron) hàm trả 2. Đề xuất cho người viết test: chấp nhận `n ≥ 1` hoặc kiểm tra kết quả cuối (phòng đã xoá) thay vì số đếm.
+2. **`test_FR_008_AC2_vao_phong_..._19_tren_20` phụ thuộc mạng.** Lượt chạy đầu đạt 18/20 với 1 lần 99 s (không nhận realtime trong 5 s) và 1 lần 15 s, các lần khác khoảng 0,3 s; lượt sau đạt. Không sửa gì.
