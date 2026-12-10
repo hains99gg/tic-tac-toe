@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tic_tac_toe/modules/local_play/local_play.dart';
+import 'package:tic_tac_toe/modules/online/online.dart' show openOnlineLobby;
 import 'package:tic_tac_toe/modules/settings/settings.dart';
 
 import 'theme.dart';
@@ -30,7 +31,10 @@ class TicTacToeApp extends ConsumerWidget {
       theme: buildAppTheme(Brightness.light),
       darkTheme: buildAppTheme(Brightness.dark),
       themeMode: themeModeOf(pref),
-      home: const HomeScreen(onOpenSettings: openSettings),
+      home: HomeScreen(
+        onOpenSettings: openSettings,
+        onOpenOnline: (c) => openOnlineLobby(c, openSettings),
+      ),
     );
   }
 }

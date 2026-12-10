@@ -4,6 +4,7 @@
 library;
 
 export 'src/app_settings.dart';
+export 'src/display_name.dart';
 export 'src/settings_controller.dart';
 export 'src/settings_repository.dart';
 export 'src/settings_screen.dart';

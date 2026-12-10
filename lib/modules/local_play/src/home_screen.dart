@@ -6,10 +6,18 @@ import 'board_type_screen.dart';
 import 'models.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key, required this.onOpenSettings});
+  const HomeScreen({
+    super.key,
+    required this.onOpenSettings,
+    this.onOpenOnline,
+  });
 
   /// Mở màn Cài đặt (do `app` nối vào).
   final void Function(BuildContext context) onOpenSettings;
+
+  /// Mở sảnh Chơi online (do `app` nối vào; `local_play` không phụ thuộc
+  /// `online`).
+  final void Function(BuildContext context)? onOpenOnline;
 
   void _openBoardType(BuildContext context, GameMode mode) {
     Navigator.of(context).push(
@@ -53,7 +61,9 @@ class HomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 FilledButton.tonal(
-                  onPressed: () => showComingSoon(context),
+                  onPressed: () => onOpenOnline != null
+                      ? onOpenOnline!(context)
+                      : showComingSoon(context),
                   child: const Text('Chơi online'),
                 ),
               ],
