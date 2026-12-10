@@ -2,7 +2,9 @@
 
 import 'package:tic_tac_toe/modules/game_core/game_core.dart';
 
-enum GameMode { vsAi, localTwoPlayer, online }
+// `GameMode` nằm ở `game_core` để `sound` (outcomeSound) dùng được mà không
+// phụ thuộc `local_play` (plan §3.1); `local_play` vẫn export như trước.
+export 'package:tic_tac_toe/modules/game_core/game_core.dart' show GameMode;
 
 enum Difficulty { easy, medium, hard }
 

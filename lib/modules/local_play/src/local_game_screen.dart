@@ -12,9 +12,16 @@ import 'local_game_controller.dart';
 import 'models.dart';
 
 class LocalGameScreen extends ConsumerWidget {
-  const LocalGameScreen({super.key, required this.config});
+  const LocalGameScreen({
+    super.key,
+    required this.config,
+    required this.onOpenSettings,
+  });
 
   final LocalGameConfig config;
+
+  /// Mở màn Cài đặt (do `app` nối vào).
+  final void Function(BuildContext context) onOpenSettings;
 
   static String statusText(GameResult result, Mark turn) => switch (result) {
     Ongoing() => turn == Mark.x ? 'Lượt X' : 'Lượt O',
@@ -65,7 +72,17 @@ class LocalGameScreen extends ConsumerWidget {
         if (!didPop) _onBack(context);
       },
       child: Scaffold(
-        appBar: AppBar(title: const Text('Bàn 3×3')),
+        appBar: AppBar(
+          title: const Text('Bàn 3×3'),
+          actions: [
+            // Mở Cài đặt giữa ván: không hỏi, không mất ván (FR-015 AC2).
+            IconButton(
+              tooltip: 'Cài đặt',
+              icon: const Icon(Icons.settings),
+              onPressed: () => onOpenSettings(context),
+            ),
+          ],
+        ),
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.all(24),

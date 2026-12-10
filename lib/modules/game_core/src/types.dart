@@ -26,6 +26,9 @@ enum BoardType {
 }
 
 /// Lý do ván kết thúc bằng thắng thua.
+/// Chế độ chơi (data-model §1.3). `local_play` export lại.
+enum GameMode { vsAi, localTwoPlayer, online }
+
 enum EndReason { line, resign, leave }
 
 /// Lý do nước đi bị từ chối. Khi bị từ chối, trạng thái giữ nguyên.
