@@ -107,7 +107,7 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 
 | ID | Mô tả | Yêu cầu | Phụ thuộc | Máy | Trạng thái |
 |---|---|---|---|---|---|
-| P3-B7 | Bước 7 phase 3 (viết được trong lúc implement phase 2 vì không chạm cùng file) | (bảng trên) | P1-B9 | 🪟 | [ ] |
+| P3-B7 | Bước 7 phase 3 (viết được trong lúc implement phase 2 vì không chạm cùng file), điểm bám mới ở `test/helpers/ui_hooks_p3.dart`; Mon duyệt → khoá | (bảng trên) | P1-B9 | 🪟 | [x] |
 | T-301 | `ai`: `AiPlayer`, `createAi`, `AiLimits`, nhận `Random` tiêm vào; 3×3 mức Dễ (ngẫu nhiên ô trống) | FR-006 AC2 | P3-B7 | 🪟 | [ ] |
 | T-302 | 3×3 mức Trung bình: thắng ngay → chặn → ngẫu nhiên | FR-006 AC3 | T-301 | 🪟 | [ ] |
 | T-303 | 3×3 mức Khó: minimax đầy đủ có ghi nhớ | FR-006 AC4 | T-301 (∥ T-302) | 🪟 | [ ] |
