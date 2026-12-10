@@ -22,8 +22,8 @@ class BoardTypeScreen extends StatelessWidget {
   final void Function(BuildContext context) onOpenSettings;
 
   void _choose(BuildContext context, BoardType type) {
-    // Bản hiện tại có đấu máy và 2 người cùng máy trên bàn 3×3.
-    if (mode == GameMode.online || type != BoardType.classic3x3) {
+    // Đấu máy và 2 người cùng máy có cả 2 loại bàn; online làm ở phase 5.
+    if (mode == GameMode.online) {
       showComingSoon(context);
       return;
     }

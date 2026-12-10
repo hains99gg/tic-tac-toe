@@ -1,4 +1,5 @@
-// Controller ván offline (T-104). Âm thanh nối vào ở T-207; đấu máy ở T-304.
+// Controller ván offline (T-104). Âm thanh nối vào ở T-207; đấu máy ở T-304;
+// bàn vô hạn và cách tính thời gian máy đi ở T-406, T-414.
 
 import 'dart:async';
 import 'dart:developer' as developer;
@@ -33,6 +34,18 @@ class LocalGameController extends Notifier<LocalGameView> {
   Timer? _delayTimer;
   Timer? _timeoutTimer;
   AiPlayer? _ai;
+  bool _held = false;
+  void Function()? _retry;
+
+  /// Giữ nước máy khi hộp xác nhận (Ván mới, rời ván) đang mở: máy không đặt
+  /// quân dưới hộp (ui_hooks_p4.dart).
+  void holdAi() => _held = true;
+
+  /// Hộp xác nhận đóng bằng "Huỷ": đặt nước đang giữ nếu đã tới mốc.
+  void releaseAi() {
+    _held = false;
+    _retry?.call();
+  }
 
   bool get _vsAi => config.mode == GameMode.vsAi;
 
@@ -71,47 +84,73 @@ class LocalGameController extends Notifier<LocalGameView> {
     }
   }
 
-  /// Chờ 0,3–0,8 s rồi hỏi AI (FR-006 AC5, contracts §3).
+  /// Gọi AI ngay khi tới lượt máy (T0); đặt quân lúc max(T0 + trễ 0,3–0,8 s,
+  /// có nước). Quá 1,5 s từ T0 hoặc AI lỗi → nước dự phòng trên isolate chính:
+  /// 3×3 dùng đúng mức đã chọn, bàn vô hạn dùng Trung bình (plan §8.2,
+  /// ui_hooks_p4.dart, T-414).
   void _scheduleAi(GameState position) {
     final token = _gameToken;
     final random = ref.read(aiRandomProvider);
     final delay = Duration(milliseconds: 300 + random.nextInt(501));
-    _delayTimer = Timer(delay, () => _runAi(token, position));
-  }
-
-  Future<void> _runAi(int token, GameState position) async {
-    if (token != _gameToken) return;
     final ai = _ai ??= ref.read(aiFactoryProvider)(
       config.boardType,
       config.difficulty,
-      random: ref.read(aiRandomProvider),
+      random: random,
     );
-    final done = Completer<Cell>();
-    _timeoutTimer = Timer(kAiTimeout, () {
-      if (!done.isCompleted) done.complete(_fallbackMove(position));
+    var delayDone = false;
+    Cell? result;
+    var placed = false;
+    void tryPlace() {
+      if (token != _gameToken || placed) return;
+      if (_held) {
+        _retry = tryPlace;
+        return;
+      }
+      if (delayDone && result != null) {
+        placed = true;
+        _timeoutTimer?.cancel();
+        _applyAiMove(result!);
+      }
+    }
+
+    void fallback() {
+      if (token != _gameToken || result != null) return;
+      try {
+        result = config.boardType == BoardType.classic3x3
+            ? ai.chooseMove(position)
+            : ref
+                  .read(aiFactoryProvider)(
+                    BoardType.infinite,
+                    Difficulty.medium,
+                    random: random,
+                  )
+                  .chooseMove(position);
+      } catch (e) {
+        developer.log('Dự phòng lỗi', error: e);
+        return;
+      }
+      tryPlace();
+    }
+
+    _delayTimer = Timer(delay, () {
+      delayDone = true;
+      tryPlace();
     });
+    _timeoutTimer = Timer(kAiTimeout, fallback);
     ref
         .read(aiRunnerProvider)(ai, position)
         .then(
           (cell) {
-            if (!done.isCompleted) done.complete(cell);
+            if (token != _gameToken || result != null) return;
+            result = cell;
+            tryPlace();
           },
           onError: (Object e, StackTrace s) {
-            developer.log('AI lỗi, dùng nước Trung bình', error: e);
-            if (!done.isCompleted) done.complete(_fallbackMove(position));
+            developer.log('AI lỗi, dùng nước dự phòng', error: e);
+            fallback();
           },
         );
-    final cell = await done.future;
-    if (token != _gameToken) return;
-    _timeoutTimer?.cancel();
-    _applyAiMove(cell);
   }
-
-  Cell _fallbackMove(GameState position) => createAi(
-    config.boardType,
-    Difficulty.medium,
-    random: ref.read(aiRandomProvider),
-  ).chooseMove(position);
 
   void _applyAiMove(Cell cell) {
     switch (state.state.play(cell)) {
@@ -148,6 +187,8 @@ class LocalGameController extends Notifier<LocalGameView> {
   /// Bỏ nước máy đang chờ hoặc đang tính (FR-004 AC5). Gọi khi rời ván.
   void cancelPendingAi() {
     _gameToken++;
+    _held = false;
+    _retry = null;
     _delayTimer?.cancel();
     _timeoutTimer?.cancel();
     _delayTimer = null;
