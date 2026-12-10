@@ -70,7 +70,7 @@ Test phase 1 không kiểm tra hai trường hợp này. Code chọn cách đơn
 - **G1 — "Ván mới" khi bàn còn trống:** không hỏi xác nhận (không có gì để mất). Chỉ hỏi khi ván đang dở = đã có ít nhất 1 nước và chưa kết thúc (`LocalGameView.inProgress`).
 - **G2 — Quay lại khi ván đã kết thúc hoặc bàn còn trống:** về màn chính luôn, không hỏi. Chỉ hỏi khi ván đang dở (`PopScope(canPop: !view.inProgress)`).
 
-**Đề xuất sửa spec (cần quay lại bước 2, PO duyệt → v1.4):** chỉ làm rõ chữ, không đổi thiết kế, không thêm AC mới:
+**✓ Mon (PO) chọn ghi vào spec v1.4 (2026-12-10), đã sửa trong cùng PR.** Đề xuất ban đầu: chỉ làm rõ chữ, không đổi thiết kế, không thêm AC mới:
 
 - §1.1 Thuật ngữ thêm: *Ván đang dở = ván đã có ít nhất 1 quân trên bàn và chưa kết thúc.*
 - FR-001 AC3: "Given **ván đang dở**, When bấm quay lại, Then hỏi xác nhận…; Given bàn còn trống hoặc ván đã kết thúc, When bấm quay lại, Then về màn trước ngay, không hỏi." (phần offline; online giữ như cũ vì FR-010 quyết định riêng.)
@@ -97,6 +97,6 @@ Không thấy chức năng nào ngoài spec mà người chơi dùng được (k
 **converged (phase 1).** Mọi AC Must thuộc phase 1 có code và test, 99/99 test xanh, test khoá không bị sửa. Hai điều kiện đi kèm, không chặn sang phase 2:
 
 1. T-111 (iOS Simulator) chờ Mac, đối chiếu lại ở lần converge sau.
-2. G1, G2: Mon quyết có đưa vào spec v1.4 hay không (mục 3.1).
+2. G1, G2: đã đưa vào spec v1.4 (mục 3.1); test viết ở `P2-B7`.
 
 Bước tiếp theo: `P2-B7` (test phase 2).

@@ -50,7 +50,7 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 | Phase | Viết test cho | Fixtures |
 |---|---|---|
 | 1 | FR-001 AC1, AC2 (phần đấu máy và 2 người: có đủ 2 lựa chọn 3×3 / Vô hạn và vào được ván **3×3**; vào ván Vô hạn test ở phase 4), AC3 (phần offline); FR-002 AC1–AC6; FR-004 AC1 (2 người cùng máy), AC2–AC4, AC6; FR-005 AC1–AC2; NFR-006; NFR-009; NFR-001 (minSdk 26, iOS 15) | `win_cases.json` phần 3×3 |
-| 2 | FR-012 AC1–AC9 (phần chung và 2 người cùng máy; `outcomeSound` thuần cho mọi chế độ); FR-013 AC1–AC3; FR-014 AC1–AC4; FR-015 AC1, AC2 (từ màn chính và ván offline) | — |
+| 2 | FR-012 AC1–AC9 (phần chung và 2 người cùng máy; `outcomeSound` thuần cho mọi chế độ); FR-013 AC1–AC3; FR-014 AC1–AC4; FR-015 AC1, AC2 (từ màn chính và ván offline); phần mới của spec v1.4: FR-001 AC3 (quay lại khi bàn trống hoặc ván đã kết thúc → về màn chính, không hỏi), FR-004 AC3 (Ván mới khi bàn trống → không hỏi) | — |
 | 3 | FR-006 AC1–AC6; FR-004 AC1 (đấu máy), AC2 (giữ mức và bên đi trước), AC5; FR-012 AC1 (quân của máy), AC3–AC5 (đấu máy), AC9 (nước cuối của máy); NFR-002 | — |
 | 4 | FR-003 AC1–AC9; FR-007 AC1–AC8; NFR-005; FR-001 AC2 (chọn Vô hạn → vào ván vô hạn); FR-004 AC1 (tô đường thắng trên bàn vô hạn), AC2 trên bàn vô hạn; FR-005 AC1 trên bàn vô hạn | `win_cases.json` phần vô hạn, `infinite_puzzles.json`, `ai_config.json` |
 | 5 | FR-008 AC1–AC10; FR-009 AC1–AC5; FR-010 AC1, AC3–AC8; FR-011 AC1–AC4; FR-001 AC2–AC3 (phần online); FR-004 AC1 (online); FR-012 AC1–AC5, AC9 (online). Cách hiểu đã chốt ở checklist, chép vào prompt bước 7: **F1** rời bằng nút khi đang chơi thì bắt đầu phát `lose` rồi chuyển màn ngay, test chỉ kiểm tra `lose` được gọi trước khi điều hướng; **F2** đang mở Cài đặt từ ván online vẫn phát âm như ở màn ván; **F3** bị tính rời do mất kết nối khi ván đã kết thúc vẫn hiện "Bạn đã rời phòng do mất kết nối quá 60 giây" rồi về màn chính; FR-015 AC2 (online), AC3; NFR-004; NFR-007 | `input_cases.json`; chạy lại `win_cases.json` qua `make_move` |
@@ -248,7 +248,7 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
    - Bấm "Ván mới" khi bàn còn trống (chưa ai đi): **không hỏi xác nhận**, vì không có gì để mất. Chỉ hỏi khi ván đang dở (đã có nước và chưa kết thúc).
    - Quay lại khi ván **đã kết thúc** (hoặc bàn còn trống): **về màn chính luôn, không hỏi**. Chỉ hỏi khi ván đang dở (FR-001 AC3).
    - Nếu Mon muốn khác, sửa spec rồi thêm test ở bước 7 phase sau.
-   - Bước 9 phase 1 (2026-12-10): ghi vào `converge-report.md` mục 3.1 (G1, G2) kèm đề xuất câu chữ cho spec v1.4.
+   - Bước 9 phase 1 (2026-12-10): ghi vào `converge-report.md` mục 3.1 (G1, G2). **Mon chọn đưa vào spec v1.4** (2026-12-10); test thêm ở `P2-B7` (bảng "AC theo phase").
 
 ## Nghi vấn về test
 
