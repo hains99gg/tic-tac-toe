@@ -75,16 +75,16 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 | ID | Mô tả | Yêu cầu | Phụ thuộc | Máy | Trạng thái |
 |---|---|---|---|---|---|
 | P1-B7 | Bước 7 phase 1: test theo bảng "AC theo phase", Mon duyệt → khoá | (bảng trên) | T-005, T-006, T-010 | 🪟 | [x] |
-| T-101 | `game_core` kiểu cơ bản: `Mark`, `Cell`, `BoardType` (`winLength`), `Move`, `GameResult` (sealed), `EndReason`, `MoveRejection` (data-model §1.1) | FR-002, NFR-006 | P1-B7 | 🪟 | [ ] |
-| T-102 | `GameState` bất biến + `play()` trả `MoveOutcome`; thứ tự kiểm tra `gameOver` → `outOfBounds` → `occupied`; `isInBounds` cho 3×3; không có API đi lại | FR-002 AC1, AC2, AC5, AC6 | T-101 | 🪟 | [ ] |
-| T-103 | `findWinLine` 4 hướng, hòa 3×3, `replay()`; chạy `win_cases.json` phần 3×3 | FR-002 AC3, AC4, FR-004 AC1 | T-102 | 🪟 | [ ] |
-| T-104 | `local_play`: `GameMode`, `Difficulty`, `LocalGameConfig`, `LocalGameView`; `LocalGameController` (Riverpod Notifier) cho `localTwoPlayer`: `tapCell`, `newGame` | FR-005, FR-004 AC2 | T-103 | 🪟 | [ ] |
-| T-105 | `board_ui`: widget bàn 3×3 (chạm → callback), tô nổi bật đường thắng | FR-002, FR-004 AC1 | T-103 (∥ T-104) | 🪟 | [ ] |
-| T-106 | Màn hình chính: Đấu với máy, 2 người cùng máy, Chơi online, nút Cài đặt (trỏ tới màn Cài đặt tạm, làm thật ở T-203); điều hướng bằng Navigator | FR-001 AC1 | P1-B7 (∥ T-101…T-105) | 🪟 | [ ] |
-| T-107 | Màn chọn loại bàn 3×3 / Vô hạn, dùng lại cho đấu máy, 2 người và Tạo phòng (Vô hạn nối vào màn ván ở T-406) | FR-001 AC2 | T-106 | 🪟 | [ ] |
-| T-108 | Màn ván 2 người cùng máy: luôn hiện lượt X/O; "X thắng" / "O thắng" / "Hòa"; nút Ván mới, hỏi xác nhận khi ván dở, huỷ thì giữ nguyên bàn | FR-005 AC1, FR-004 AC1–AC3 | T-104, T-105, T-107 | 🪟 | [ ] |
-| T-109 | Quay lại khi đang trong ván: `PopScope` + hộp xác nhận; đồng ý → màn chính, huỷ → không đổi gì | FR-001 AC3 | T-108 | 🪟 | [ ] |
-| T-110 | Không lưu ván và không đụng mạng ở offline: state ván chỉ trong bộ nhớ, mở lại app vào màn chính; không import/khởi tạo Supabase ngoài module `online` | FR-004 AC4, AC6, FR-005 AC2, NFR-002 | T-108 | 🪟 | [ ] |
+| T-101 | `game_core` kiểu cơ bản: `Mark`, `Cell`, `BoardType` (`winLength`), `Move`, `GameResult` (sealed), `EndReason`, `MoveRejection` (data-model §1.1) | FR-002, NFR-006 | P1-B7 | 🪟 | [x] |
+| T-102 | `GameState` bất biến + `play()` trả `MoveOutcome`; thứ tự kiểm tra `gameOver` → `outOfBounds` → `occupied`; `isInBounds` cho 3×3; không có API đi lại | FR-002 AC1, AC2, AC5, AC6 | T-101 | 🪟 | [x] |
+| T-103 | `findWinLine` 4 hướng, hòa 3×3, `replay()`; chạy `win_cases.json` phần 3×3 | FR-002 AC3, AC4, FR-004 AC1 | T-102 | 🪟 | [x] |
+| T-104 | `local_play`: `GameMode`, `Difficulty`, `LocalGameConfig`, `LocalGameView`; `LocalGameController` (Riverpod Notifier) cho `localTwoPlayer`: `tapCell`, `newGame` | FR-005, FR-004 AC2 | T-103 | 🪟 | [x] |
+| T-105 | `board_ui`: widget bàn 3×3 (chạm → callback), tô nổi bật đường thắng | FR-002, FR-004 AC1 | T-103 (∥ T-104) | 🪟 | [x] |
+| T-106 | Màn hình chính: Đấu với máy, 2 người cùng máy, Chơi online, nút Cài đặt (trỏ tới màn Cài đặt tạm, làm thật ở T-203); điều hướng bằng Navigator | FR-001 AC1 | P1-B7 (∥ T-101…T-105) | 🪟 | [x] |
+| T-107 | Màn chọn loại bàn 3×3 / Vô hạn, dùng lại cho đấu máy, 2 người và Tạo phòng (Vô hạn nối vào màn ván ở T-406) | FR-001 AC2 | T-106 | 🪟 | [x] |
+| T-108 | Màn ván 2 người cùng máy: luôn hiện lượt X/O; "X thắng" / "O thắng" / "Hòa"; nút Ván mới, hỏi xác nhận khi ván dở, huỷ thì giữ nguyên bàn | FR-005 AC1, FR-004 AC1–AC3 | T-104, T-105, T-107 | 🪟 | [x] |
+| T-109 | Quay lại khi đang trong ván: `PopScope` + hộp xác nhận; đồng ý → màn chính, huỷ → không đổi gì | FR-001 AC3 | T-108 | 🪟 | [x] |
+| T-110 | Không lưu ván và không đụng mạng ở offline: state ván chỉ trong bộ nhớ, mở lại app vào màn chính; không import/khởi tạo Supabase ngoài module `online` | FR-004 AC4, AC6, FR-005 AC2, NFR-002 | T-108 | 🪟 | [x] |
 | T-111 | Chạy toàn bộ test + app trên iOS Simulator; sửa lỗi riêng iOS (safe area, vuốt quay lại với `PopScope`) | FR-001 AC3, NFR-001 | T-109, T-110, T-009 | 🍎 | [ ] |
 | P1-B9 | Converge phase 1 | FR-001, 002, 004, 005 | T-111 | 🍎 | [ ] |
 
@@ -242,6 +242,12 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
    - **Quyết định (Mon, 2026-12-10):** thêm **Repository admin** vào Bypass list của ruleset `main`. Chỉ PR bước 7 (`Pn-B7`) được merge bằng bypass; PR `impl/*` và mọi PR khác phải xanh thật.
    - Hệ quả: sau khi merge test một phase, `main` đỏ cho tới khi PR implement của phase đó merge.
    - Test phase 1 cần thêm T-009 làm thật (3 test `Info.plist`); sửa `Info.plist` là sửa văn bản, làm được trên Windows ở bước 8.
+   - ✓ Bước 8 phase 1 (2026-12-10): đã sửa `ios/Runner/Info.plist` (chỉ portrait cho iPhone + iPad, `UIRequiresFullScreen = true`). Phần còn lại của T-009 (chạy trên iOS Simulator, `Podfile.lock`) vẫn chờ Mac.
+
+4. **Hai chỗ spec chưa nói, test phase 1 không kiểm tra (bước 8 phase 1 chọn cách đơn giản nhất, chờ Mon xem).**
+   - Bấm "Ván mới" khi bàn còn trống (chưa ai đi): **không hỏi xác nhận**, vì không có gì để mất. Chỉ hỏi khi ván đang dở (đã có nước và chưa kết thúc).
+   - Quay lại khi ván **đã kết thúc** (hoặc bàn còn trống): **về màn chính luôn, không hỏi**. Chỉ hỏi khi ván đang dở (FR-001 AC3).
+   - Nếu Mon muốn khác, sửa spec rồi thêm test ở bước 7 phase sau.
 
 ## Nghi vấn về test
 
