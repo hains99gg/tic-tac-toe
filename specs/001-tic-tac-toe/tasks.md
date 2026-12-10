@@ -122,7 +122,7 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 
 | ID | Mô tả | Yêu cầu | Phụ thuộc | Máy | Trạng thái |
 |---|---|---|---|---|---|
-| P4-B7 | Bước 7 phase 4 | (bảng trên) | P3-B9 | 🪟 | [ ] |
+| P4-B7 | Bước 7 phase 4, điểm bám mới ở `test/helpers/ui_hooks_p4.dart` (gồm cách tính thời gian máy đi Mon chốt 2026-12-10: gọi AI ngay khi tới lượt máy, đặt quân lúc max(trễ, tính xong), quá 1,5 s từ lúc tới lượt thì dùng nước dự phòng; 3×3 dự phòng bằng đúng mức đã chọn; hộp xác nhận đang mở thì máy chờ) và đo tương phản màn đấu máy chuyển từ `P3-B9`; Mon duyệt → khoá | (bảng trên) | P3-B9 | 🪟 | [x] |
 | T-401 | `game_core` bàn vô hạn: `winLength` 5, 6+ quân vẫn thắng, không hòa; `isInBounds` −10 000…10 000 tính cả biên; chạy `win_cases.json` phần vô hạn | FR-003 AC2–AC4, AC8 | P4-B7 | 🪟 | [ ] |
 | T-402 | `board_ui` bàn vô hạn: `InteractiveViewer.builder` + `CustomPainter` chỉ vẽ ô nhìn thấy; ô gốc 40 px, scale 0,5–2,0; mở ván căn giữa (0,0) | FR-003 AC1, AC5, NFR-005 | T-401 | 🪟 | [ ] |
 | T-403 | Đặt quân bằng `onTapUp`, đổi toạ độ màn hình → ô bằng ma trận nghịch đảo; vuốt không đặt quân | FR-003 AC6 | T-402 | 🪟 | [ ] |
@@ -134,9 +134,9 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 | T-409 | Mức Dễ: ngẫu nhiên ô trống cách quân gần nhất ≤ 1 ô; khi người chơi có 4 quân liền, chặn nếu `random.nextBool()` | FR-007 AC3 | T-407 (∥ T-408) | 🪟 | [ ] |
 | T-410 | Mức Trung bình: luôn chặn 4 liền hoặc ba thoáng; còn lại nước điểm cao nhất (nhìn 1 nước) | FR-007 AC4 | T-408 | 🪟 | [ ] |
 | T-411 | Mức Khó, phần tìm kiếm: alpha-beta giữ 10 ứng viên tốt nhất mỗi tầng, chạy với `AiLimits.depth(n)` | FR-007 AC5 | T-410 | 🪟 | [ ] |
-| T-412 | Mức Khó, phần thời gian: iterative deepening với `AiLimits.time(1,0 s)`; quá 1,5 s thì controller dùng nước của mức Trung bình (plan §8.2) | FR-007 AC6 | T-411 | 🪟 | [ ] |
+| T-412 | Mức Khó, phần thời gian: iterative deepening với `AiLimits.time(1,0 s)`; quá 1,5 s **tính từ lúc tới lượt máy** thì controller dùng nước của mức Trung bình (plan §8.2; 3×3 dùng lại đúng mức đã chọn) | FR-007 AC6 | T-411 | 🪟 | [ ] |
 | T-413 | Tinh chỉnh hàm đánh giá tới khi đạt ≥ 90% `infinite_puzzles.json` và thắng Trung bình ≥ 80% trong 50 ván (độ sâu từ `ai_config.json`). Mỗi lượt tinh chỉnh tối đa 1 giờ; sau 2 lượt chưa đạt thì dừng, ghi "Đề xuất" | FR-007 AC5 | T-411 | 🪟 | [ ] |
-| T-414 | Nối AI vô hạn vào đấu máy: Isolate, độ trễ, `gameToken` (dùng lại T-304); bàn vẫn cuộn/chạm được khi máy nghĩ | FR-007 AC1, AC6, AC7 | T-412, T-406, T-304 | 🪟 | [ ] |
+| T-414 | Nối AI vô hạn vào đấu máy: Isolate, độ trễ, `gameToken` (dùng lại T-304); gọi AI ngay khi tới lượt máy, đặt quân lúc max(trễ 0,3–0,8 s, tính xong), áp dụng cho cả 3×3 (`ui_hooks_p4.dart`); bàn vẫn cuộn/chạm được khi máy nghĩ | FR-007 AC1, AC6, AC7 | T-412, T-406, T-304 | 🪟 | [ ] |
 | T-415 | Chạy `integration_test` tag `perf` trên **máy ảo chuẩn**: cuộn/phóng bàn 300 quân ≥ 50 fps, AI Khó ≤ 1,5 s; tối ưu vẽ nếu chưa đạt | NFR-005, FR-007 AC6 | T-414 | 🍎 | [ ] |
 | T-416 | iOS Simulator: kiểm tra vuốt, chụm 2 ngón, chạm không nhầm vuốt, nút "Về nước cuối" | FR-003 AC5–AC7, NFR-001 | T-406 | 🍎 | [ ] |
 | P4-B9 | Converge phase 4 | FR-003, FR-007, NFR-005 | T-413, T-415, T-416 | 🍎 | [ ] |
