@@ -130,9 +130,14 @@ sequenceDiagram
       C->>S: outcomeSound(result, mode, mySide)
     end
     opt đến lượt máy
-      C->>C: khoá bàn, chờ 0,3–0,8 s
-      C->>AI: compute(chooseMove, state)
-      AI-->>C: cell
+      C->>C: khoá bàn (T0 = tới lượt máy)
+      par gọi AI ngay
+        C->>AI: compute(chooseMove, state)
+        AI-->>C: cell (quá T0 + 1,5 s hoặc lỗi → nước dự phòng)
+      and độ trễ
+        C->>C: chờ 0,3–0,8 s từ T0
+      end
+      C->>C: hộp xác nhận đang mở thì giữ nước tới khi hộp đóng
       C->>G: state.play(cell)
       C->>S: place (+ âm kết quả nếu hết ván)
     end
@@ -220,7 +225,7 @@ sequenceDiagram
   - **Trung bình (AC4):** luôn chặn khi người chơi có 4 quân liền hoặc "ba thoáng" (3 quân liền nhau, không tính ba gãy X·XX, 2 đầu trống); còn lại chọn nước điểm cao nhất (nhìn 1 nước).
   - **Khó (AC5, AC6):** alpha-beta + iterative deepening, giữ 10 ứng viên tốt nhất mỗi tầng, ngân sách **1,0 s** (dư 0,5 s cho ≤ 1,5 s). Test tỉ lệ (≥ 90% thế cờ, ≥ 80% thắng Trung bình trong 50 ván) chạy với **độ sâu cố định** `AiLimits.depth(n)`; test thời gian chạy riêng với `AiLimits.time` trên máy ảo chuẩn. Thế "phải chặn" đúng nếu nước máy thuộc tập ô chặn được.
 - AI là hàm thuần `chooseMove(GameState) → Cell`, nhận `Random` có seed và `AiLimits` để test lặp lại được. Controller gọi qua Isolate để UI vẫn cuộn/chạm được (AC6).
-- Độ trễ 0,3–0,8 s (FR-006 AC5) do controller thêm, lấy từ `Random` tiêm vào; test dùng đồng hồ giả của `flutter_test`.
+- Độ trễ 0,3–0,8 s (FR-006 AC5) do controller thêm, lấy từ `Random` tiêm vào; test dùng đồng hồ giả của `flutter_test`. AI được gọi ngay khi tới lượt máy, song song với độ trễ; máy đặt quân lúc max(hết trễ, có nước), hộp xác nhận Ván mới/rời ván đang mở thì máy chờ (spec v1.5, `contracts/game-core-api.md` §3).
 - **Huỷ nước máy (FR-004 AC5):** mỗi ván có `gameToken`; "Ván mới" hoặc rời ván đổi token; kết quả AI hay hẹn giờ trễ về với token cũ thì bỏ (không đặt quân, không âm thanh).
 
 ### 3.6 Âm thanh (FR-012, FR-013)
@@ -371,7 +376,7 @@ Tải dự kiến 1–2 người thử (1 phòng). Gấp 10 lần ≈ 10 phòng,
 | `expire_stale_players` lỗi | Mọi RPC online lỗi | Hàm nhỏ, có test server riêng cho từng nhánh; rollback bằng migration thay hàm |
 | `audioplayers` lỗi | Không có tiếng | `SoundService` bắt lỗi, ghi log, game vẫn chạy |
 | `shared_preferences` lỗi hoặc dữ liệu hỏng | Mất cài đặt | Đọc lỗi → dùng mặc định (âm thanh bật, theme hệ thống, tên rỗng) |
-| AI Isolate lỗi hoặc quá giờ | Máy không đi | Hết 1,5 s → controller dùng nước của mức Trung bình |
+| AI Isolate lỗi hoặc quá giờ | Máy không đi | Lỗi, hoặc hết 1,5 s tính từ lúc tới lượt máy → controller tính nước dự phòng trên isolate chính: bàn 3×3 dùng đúng mức đã chọn (tính tức thì, Khó vẫn không thua), bàn vô hạn dùng mức Trung bình |
 
 ### 8.3 Rollback
 Xem mục 6: mỗi migration có file down; app rollback bằng tag git; tài liệu plan cũ ở `archive/plan-v1.0/` và `archive/plan-v1.1/`. Không có dữ liệu lâu dài cần giữ.
@@ -423,3 +428,4 @@ Constitution v0.1 còn trống mục 3 và 4. Đề xuất (ngoài phạm vi pla
 | 2026-12-09 | v1.2 | Sửa chữ, không đổi thiết kế: G1–G3 của checklist lần 3 (cây thư mục ADR-0001 … 0007, nhắc thêm `archive/plan-v1.1/`, ADR-0007 ghi spec v1.2) và repo GitHub đổi sang **public** (Mon chọn 2026-12-09, xem ADR-0005, tasks.md Đề xuất 1) | Mon (Tech lead) quyết định đổi public; sửa chữ đi cùng PR tạo repo |
 | 2026-12-09 | v1.2 | §4 thêm `material_ui` (Flutter 3.50 deprecate `package:flutter/material.dart`) và ghi rõ không dùng `cupertino_icons`. Không đổi thiết kế. Các điểm plan khác do bước 6 phát hiện để ở `analysis.md`, chưa sửa | Mon (Tech lead) duyệt thêm package 2026-12-09 (tasks.md Đề xuất 2) |
 | 2026-12-09 | v1.3 | §10 NFR-001: iOS deployment target 13 → 15 theo spec v1.3 (Q1 của `analysis.md`). Không đổi thiết kế | Mon (PO, Tech lead) chọn 2026-12-09 |
+| 2026-12-10 | v1.5 | Đồng bộ sau Converge phase 4: sơ đồ §3 và §3.5 gọi AI ngay khi tới lượt máy, song song với độ trễ, máy chờ khi hộp xác nhận mở; §8.2 dự phòng 3×3 dùng đúng mức đã chọn, mốc 1,5 s tính từ lúc tới lượt máy. Khớp quyết định của Mon ở `P4-B7` (contracts §3), không đổi thiết kế khác | Mon (PO, Tech lead) chốt 2026-12-10 |

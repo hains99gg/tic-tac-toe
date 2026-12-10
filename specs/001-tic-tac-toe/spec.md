@@ -3,7 +3,7 @@ feature: 001-tic-tac-toe
 status: approved              # draft | clarifying | approved
 approved_by: Mon (PO)
 date: 2026-12-10
-version: 1.4
+version: 1.5
 ---
 
 # Spec: App Tic-tac-toe (iOS + Android)
@@ -135,7 +135,7 @@ Mỗi AC có ít nhất 1 test tự động, tên test chứa mã, ví dụ `tes
 - **AC2** Mức **Dễ**: máy chọn ngẫu nhiên một ô trống.
 - **AC3** Mức **Trung bình**: nếu máy thắng được ngay thì đi nước thắng; nếu không, nếu người sắp thắng thì chặn; nếu không thì chọn ngẫu nhiên.
 - **AC4** Mức **Khó**: máy không bao giờ thua (kiểm chứng bằng test duyệt toàn bộ các ván có thể).
-- **AC5** Given đến lượt máy, Then máy đi trong vòng 0,3–0,8 giây (có độ trễ nhỏ để người chơi thấy), người chơi không chạm được bàn trong lúc đó.
+- **AC5** Given đến lượt máy, Then máy đi trong vòng 0,3–0,8 giây **tính từ lúc tới lượt máy** (có độ trễ nhỏ để người chơi thấy), người chơi không chạm được bàn trong lúc đó. Ngoại lệ: khi hộp xác nhận Ván mới hoặc rời ván đang mở, máy chờ tới khi hộp đóng (mục 8, v1.5).
 - **AC6** Không cần mạng.
 
 ### FR-007 — Đấu với máy trên bàn vô hạn
@@ -146,7 +146,7 @@ Mỗi AC có ít nhất 1 test tự động, tên test chứa mã, ví dụ `tes
 - **AC5** Mức **Khó**: nhìn trước nhiều nước trong giới hạn thời gian của AC6. Đo bằng 2 tiêu chí, chạy ở **độ sâu tìm kiếm cố định** để nhanh và lặp lại được:
   - Với bộ ≥ 20 thế cờ chiến thuật mẫu (thắng trong 1–3 nước hoặc phải chặn), máy giải đúng ≥ 90%. Thế "phải chặn" tính là giải đúng nếu nước của máy là **một trong các nước chặn được** (có thể có nhiều ô).
   - Thắng mức Trung bình ≥ 80% trong 50 ván tự đấu.
-- **AC6** Máy trả nước đi trong ≤ 1,5 giây trên **máy ảo chuẩn**; giao diện vẫn phản hồi thao tác cuộn/chạm trong lúc máy tính nước đi. Test riêng với AC5: chạy ở chế độ giới hạn thời gian thật.
+- **AC6** Máy trả nước đi trong ≤ 1,5 giây **tính từ lúc tới lượt máy** trên **máy ảo chuẩn** (cùng ngoại lệ hộp xác nhận như FR-006 AC5); giao diện vẫn phản hồi thao tác cuộn/chạm trong lúc máy tính nước đi. Test riêng với AC5: chạy ở chế độ giới hạn thời gian thật.
 - **AC7** Không cần mạng.
 - **AC8** Mọi mức: Given máy đi trước trên bàn trống, Then máy đặt quân đầu tiên ở ô (0,0) (ô giữa màn hình lúc mở ván).
 
@@ -303,6 +303,9 @@ Không có chức năng vào lại phòng: đã rời phòng (theo bất kỳ c�
 - **H:** G1 của `converge-report.md` phase 1: bấm "Ván mới" khi bàn còn trống có hỏi xác nhận không? → **Đ:** Không hỏi, vì không có gì để mất (ảnh hưởng: FR-004 AC3, thuật ngữ "Ván đang dở")
 - **H:** G2: bấm quay lại khi ván đã kết thúc hoặc bàn còn trống (offline) có hỏi xác nhận không? → **Đ:** Không hỏi, về màn hình chính ngay (ảnh hưởng: FR-001 AC3). Phần online giữ nguyên theo FR-010
 
+### 2026-12-10 (v1.5, sau bước 9 Converge phase 4)
+- **H:** Mục 4 số 3 của `converge-report.md` phase 4: mốc 0,3–0,8 s (FR-006 AC5) và ≤ 1,5 s (FR-007 AC6) tính từ lúc nào, và máy có đặt quân khi hộp xác nhận đang mở không? → **Đ:** Tính từ lúc tới lượt máy (máy tính nước song song với độ trễ). Khi hộp xác nhận Ván mới hoặc rời ván đang mở, máy không đặt quân dưới hộp, kể cả đã quá mốc; chọn "Huỷ" thì máy đặt quân ngay nếu đã tới mốc, chọn "Đồng ý" thì nước bị huỷ như FR-004 AC5 (ảnh hưởng: FR-006 AC5, FR-007 AC6)
+
 ## Lịch sử thay đổi
 
 | Version | Ngày | Thay đổi |
@@ -316,3 +319,4 @@ Không có chức năng vào lại phòng: đã rời phòng (theo bất kỳ c�
 | 1.2 | 2026-12-08 | Bước 2 Clarify lần 3, theo checklist bước 4 lần 2 (`result: fail` nhỏ: S2, S3, S5) và câu trả lời D1–D8, E1–E5 của Mon (QA). **Chỉ thêm câu làm rõ, không đổi thiết kế, không thêm/bỏ AC:** chữ thông báo khi còn ở phòng cũ (FR-008 AC9); sai số mốc 60 giây, áp dụng cả màn chờ và cuộc gọi (§1.1, FR-010 AC6, AC7); ngưỡng tự ẩn "Đối thủ đang offline" và hành vi khi đối thủ offline (FR-010 AC1); server đếm tên gần đúng (FR-008 AC8); âm hòa 0,8–1,2 giây (FR-012 AC5); âm thắng/thua khi rời phòng (FR-012 AC3, AC4); xác nhận khi rời màn chờ (FR-001 AC3); nước đi mất phản hồi (FR-009 AC5); mục 6 thêm 1 dòng. Bản lưu v1.1: `archive/spec-v1.1.md`. **Mon (PO) duyệt v1.2 ngày 2026-12-08** |
 | 1.3 | 2026-12-09 | Theo bước 6 Analyze (Q1): NFR-001 đổi iOS tối thiểu từ 13 lên **15** cho khớp Flutter 3.50.2. Không đổi gì khác. Bản lưu v1.2: `archive/spec-v1.2.md`. **Mon (PO) duyệt ngày 2026-12-09** |
 | 1.4 | 2026-12-10 | Theo bước 9 Converge phase 1 (G1, G2): thêm thuật ngữ "Ván đang dở"; FR-001 AC3 và FR-004 AC3 chỉ hỏi xác nhận khi ván đang dở. Chỉ làm rõ chữ, khớp hành vi đã có ở bước 8 phase 1, không thêm AC. Test cho 2 trường hợp mới viết ở `P2-B7`. Bản lưu v1.3: `archive/spec-v1.3.md`. **Mon (PO) duyệt ngày 2026-12-10** |
+| 1.5 | 2026-12-10 | Theo bước 9 Converge phase 4 (mục 4 số 3): FR-006 AC5 và FR-007 AC6 ghi rõ mốc thời gian tính từ lúc tới lượt máy, và ngoại lệ máy chờ khi hộp xác nhận Ván mới/rời ván đang mở. Chỉ làm rõ chữ, khớp hành vi Mon chốt ở `P4-B7` và test đã khoá, không thêm AC, không đổi test. Bản lưu v1.4: `archive/spec-v1.4.md`. **Mon (PO) duyệt ngày 2026-12-10** |

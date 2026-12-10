@@ -139,7 +139,7 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 | T-414 | Nối AI vô hạn vào đấu máy: Isolate, độ trễ, `gameToken` (dùng lại T-304); gọi AI ngay khi tới lượt máy, đặt quân lúc max(trễ 0,3–0,8 s, tính xong), áp dụng cho cả 3×3 (`ui_hooks_p4.dart`); bàn vẫn cuộn/chạm được khi máy nghĩ | FR-007 AC1, AC6, AC7 | T-412, T-406, T-304 | 🪟 || [x] |
 | T-415 | Chạy `integration_test` tag `perf` trên **máy ảo chuẩn**: cuộn/phóng bàn 300 quân ≥ 50 fps, AI Khó ≤ 1,5 s; tối ưu vẽ nếu chưa đạt | NFR-005, FR-007 AC6 | T-414 | 🍎 | [ ] |
 | T-416 | iOS Simulator: kiểm tra vuốt, chụm 2 ngón, chạm không nhầm vuốt, nút "Về nước cuối" | FR-003 AC5–AC7, NFR-001 | T-406 | 🍎 | [ ] |
-| P4-B9 | Converge phase 4 | FR-003, FR-007, NFR-005 | T-413, T-415, T-416 | 🍎 | [ ] |
+| P4-B9 | Converge phase 4 (`converge-report.md` lần 1: converged, 465/465 xanh, 2026-12-10; T-415, T-416 chờ Mac; spec lên v1.5 (mốc thời gian máy đi, máy chờ khi hộp xác nhận mở); plan §3, §8.2 đồng bộ; báo cáo phase 3 chuyển sang `archive/converge-report-phase3.md`) | FR-003, FR-007, NFR-005 | T-413, T-415, T-416 | 🍎 | [x] |
 | T-417 | Merge `main`, tag `v0.2` | — | P4-B9 | 🍎 | [ ] |
 
 ## Phase 5 — Online (ngày 6–7)
@@ -262,6 +262,7 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
    - Code dựng từ bản dry-run của bước 7 (`phase4-dryrun/`), đã dọn chú thích. T-413 đạt ngay ở lượt tinh chỉnh đầu (test ≥ 90% `infinite_puzzles.json` và Khó thắng Trung bình ≥ 80%/50 ván đều xanh), không cần thêm lượt.
    - `LocalGameController` có thêm `holdAi()`/`releaseAi()` để máy chờ khi hộp xác nhận đang mở (quyết định của Mon 2026-12-10, ui_hooks_p4.dart).
    - Không thêm package mới. T-415 (đo `perf` trên máy ảo chuẩn) và T-416 (iOS Simulator) cần Mac, chưa làm.
+   - Bước 9 phase 4 (2026-12-10): converged. Chỗ máy chờ khi hộp xác nhận mở làm khác chữ FR-006 AC5, FR-007 AC6 → **Mon chọn ghi vào spec v1.5**; plan §3, §8.2 đồng bộ dự phòng 3×3 và mốc 1,5 s. Việc nhỏ cho bước 8 phase 5: `converge-report.md` mục 3.
 
 ## Nghi vấn về test
 
