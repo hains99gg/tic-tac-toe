@@ -2,3 +2,5 @@
 ///
 /// API công khai của module: module khác chỉ import file này (plan §3.1).
 library;
+
+export 'src/ai_player.dart';

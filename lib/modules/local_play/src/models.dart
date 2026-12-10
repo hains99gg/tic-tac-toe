@@ -1,12 +1,13 @@
 // Cấu hình ván offline (data-model §1.3).
 
+import 'package:tic_tac_toe/modules/ai/ai.dart';
 import 'package:tic_tac_toe/modules/game_core/game_core.dart';
 
 // `GameMode` nằm ở `game_core` để `sound` (outcomeSound) dùng được mà không
 // phụ thuộc `local_play` (plan §3.1); `local_play` vẫn export như trước.
 export 'package:tic_tac_toe/modules/game_core/game_core.dart' show GameMode;
 
-enum Difficulty { easy, medium, hard }
+export 'package:tic_tac_toe/modules/ai/ai.dart' show Difficulty;
 
 /// Cấu hình một ván offline. `difficulty`, `humanMark` chỉ dùng cho `vsAi`.
 final class LocalGameConfig {

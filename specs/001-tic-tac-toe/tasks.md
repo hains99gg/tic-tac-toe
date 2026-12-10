@@ -108,12 +108,12 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 | ID | Mô tả | Yêu cầu | Phụ thuộc | Máy | Trạng thái |
 |---|---|---|---|---|---|
 | P3-B7 | Bước 7 phase 3 (viết được trong lúc implement phase 2 vì không chạm cùng file), điểm bám mới ở `test/helpers/ui_hooks_p3.dart`; Mon duyệt → khoá | (bảng trên) | P1-B9 | 🪟 | [x] |
-| T-301 | `ai`: `AiPlayer`, `createAi`, `AiLimits`, nhận `Random` tiêm vào; 3×3 mức Dễ (ngẫu nhiên ô trống) | FR-006 AC2 | P3-B7 | 🪟 | [ ] |
-| T-302 | 3×3 mức Trung bình: thắng ngay → chặn → ngẫu nhiên | FR-006 AC3 | T-301 | 🪟 | [ ] |
-| T-303 | 3×3 mức Khó: minimax đầy đủ có ghi nhớ | FR-006 AC4 | T-301 (∥ T-302) | 🪟 | [ ] |
-| T-304 | `LocalGameController` chế độ `vsAi`: `humanMark`, khoá bàn khi máy nghĩ, trễ 0,3–0,8 s lấy từ `Random`, gọi AI qua Isolate; `gameToken` huỷ nước máy khi Ván mới hoặc rời ván (không đặt quân, không âm) | FR-006 AC5, FR-004 AC5 | T-302, T-303, T-207 | 🪟 | [ ] |
-| T-305 | Màn thiết lập đấu máy: loại bàn (T-107), mức (mặc định Trung bình), đi trước/sau (mặc định đi trước); Ván mới giữ mức và bên đi trước | FR-006 AC1, FR-004 AC2 | T-304 | 🪟 | [ ] |
-| T-306 | Màn ván đấu máy: "Bạn thắng" / "Máy thắng" / "Hòa"; âm `win`/`lose`/`draw` theo bên của người chơi; quân của máy cũng phát `place`, nước cuối của máy phát `place` rồi âm kết quả | FR-004 AC1, FR-012 AC1, AC3–AC5, AC9 | T-305 | 🪟 | [ ] |
+| T-301 | `ai`: `AiPlayer`, `createAi`, `AiLimits`, nhận `Random` tiêm vào; 3×3 mức Dễ (ngẫu nhiên ô trống) | FR-006 AC2 | P3-B7 | 🪟 | [x] |
+| T-302 | 3×3 mức Trung bình: thắng ngay → chặn → ngẫu nhiên | FR-006 AC3 | T-301 | 🪟 | [x] |
+| T-303 | 3×3 mức Khó: minimax đầy đủ có ghi nhớ | FR-006 AC4 | T-301 (∥ T-302) | 🪟 | [x] |
+| T-304 | `LocalGameController` chế độ `vsAi`: `humanMark`, khoá bàn khi máy nghĩ, trễ 0,3–0,8 s lấy từ `Random`, gọi AI qua Isolate; `gameToken` huỷ nước máy khi Ván mới hoặc rời ván (không đặt quân, không âm) | FR-006 AC5, FR-004 AC5 | T-302, T-303, T-207 | 🪟 | [x] |
+| T-305 | Màn thiết lập đấu máy: loại bàn (T-107), mức (mặc định Trung bình), đi trước/sau (mặc định đi trước); Ván mới giữ mức và bên đi trước | FR-006 AC1, FR-004 AC2 | T-304 | 🪟 | [x] |
+| T-306 | Màn ván đấu máy: "Bạn thắng" / "Máy thắng" / "Hòa"; âm `win`/`lose`/`draw` theo bên của người chơi; quân của máy cũng phát `place`, nước cuối của máy phát `place` rồi âm kết quả | FR-004 AC1, FR-012 AC1, AC3–AC5, AC9 | T-305 | 🪟 | [x] |
 | T-307 | iOS + Android ở chế độ máy bay: chơi đủ đấu máy và 2 người cùng máy trên 3×3, có âm thanh, sáng/tối | FR-006 AC6, NFR-002, NFR-001 | T-306, P2-B9 | 🍎 | [ ] |
 | P3-B9 | Converge phase 3 (gồm đối chiếu lại phase 1–3) | FR-001, 002, 004, 005, 006, 012 – 015 | T-307 | 🍎 | [ ] |
 | T-308 | Merge `main`, tag **`v0.1`** (offline 3×3 có âm thanh và sáng/tối) | mốc spec §1 | P3-B9 | 🍎 | [ ] |

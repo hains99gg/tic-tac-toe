@@ -7,6 +7,7 @@ import 'package:tic_tac_toe/modules/game_core/game_core.dart';
 import 'home_screen.dart';
 import 'local_game_screen.dart';
 import 'models.dart';
+import 'vs_ai_setup_screen.dart';
 
 class BoardTypeScreen extends StatelessWidget {
   const BoardTypeScreen({
@@ -21,19 +22,21 @@ class BoardTypeScreen extends StatelessWidget {
   final void Function(BuildContext context) onOpenSettings;
 
   void _choose(BuildContext context, BoardType type) {
-    // Phase 1 chỉ có 2 người cùng máy trên bàn 3×3.
-    if (mode != GameMode.localTwoPlayer || type != BoardType.classic3x3) {
+    // Bản hiện tại có đấu máy và 2 người cùng máy trên bàn 3×3.
+    if (mode == GameMode.online || type != BoardType.classic3x3) {
       showComingSoon(context);
       return;
     }
-    // Thay màn chọn bàn bằng màn ván: quay lại từ ván là về màn chính
+    // Thay màn chọn bàn bằng màn kế tiếp: quay lại từ ván là về màn chính
     // (FR-001 AC3).
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
-        builder: (_) => LocalGameScreen(
-          config: LocalGameConfig(mode: mode, boardType: type),
-          onOpenSettings: onOpenSettings,
-        ),
+        builder: (_) => mode == GameMode.vsAi
+            ? VsAiSetupScreen(boardType: type, onOpenSettings: onOpenSettings)
+            : LocalGameScreen(
+                config: LocalGameConfig(mode: mode, boardType: type),
+                onOpenSettings: onOpenSettings,
+              ),
       ),
     );
   }
