@@ -115,7 +115,7 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 | T-305 | Màn thiết lập đấu máy: loại bàn (T-107), mức (mặc định Trung bình), đi trước/sau (mặc định đi trước); Ván mới giữ mức và bên đi trước | FR-006 AC1, FR-004 AC2 | T-304 | 🪟 | [x] |
 | T-306 | Màn ván đấu máy: "Bạn thắng" / "Máy thắng" / "Hòa"; âm `win`/`lose`/`draw` theo bên của người chơi; quân của máy cũng phát `place`, nước cuối của máy phát `place` rồi âm kết quả | FR-004 AC1, FR-012 AC1, AC3–AC5, AC9 | T-305 | 🪟 | [x] |
 | T-307 | iOS + Android ở chế độ máy bay: chơi đủ đấu máy và 2 người cùng máy trên 3×3, có âm thanh, sáng/tối | FR-006 AC6, NFR-002, NFR-001 | T-306, P2-B9 | 🍎 | [ ] |
-| P3-B9 | Converge phase 3 (gồm đối chiếu lại phase 1–3) | FR-001, 002, 004, 005, 006, 012 – 015 | T-307 | 🍎 | [ ] |
+| P3-B9 | Converge phase 3 (gồm đối chiếu lại phase 1–3) (`converge-report.md` lần 1: converged, 263/263 xanh, 2026-12-10; T-307 chờ Mac; đo tương phản màn đấu máy chuyển sang `P4-B7`; báo cáo phase 2 chuyển sang `archive/converge-report-phase2.md`) | FR-001, 002, 004, 005, 006, 012 – 015 | T-307 | 🍎 | [x] |
 | T-308 | Merge `main`, tag **`v0.1`** (offline 3×3 có âm thanh và sáng/tối) | mốc spec §1 | P3-B9 | 🍎 | [ ] |
 
 ## Phase 4 — Bàn vô hạn + AI vô hạn (ngày 4–5)
