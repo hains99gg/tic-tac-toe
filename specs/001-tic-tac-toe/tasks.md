@@ -3,7 +3,7 @@ feature: 001-tic-tac-toe
 plan_version: plan.md approved bởi Mon (Tech lead) 2026-12-08 (đồng bộ spec v1.2), kèm data-model.md, contracts/ cùng ngày
 spec_version: spec.md v1.3 (approved 2026-12-09; chỉ đổi NFR-001 iOS → 15)
 status: đã rà ở bước 6 Analyze (xem analysis.md), chờ Mon xem
-updated: 2026-12-09
+updated: 2026-12-10
 previous: archive/tasks-draft-v0.4.md (bản nháp sớm, không còn hiệu lực)
 ---
 
@@ -74,7 +74,7 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 
 | ID | Mô tả | Yêu cầu | Phụ thuộc | Máy | Trạng thái |
 |---|---|---|---|---|---|
-| P1-B7 | Bước 7 phase 1: test theo bảng "AC theo phase", Mon duyệt → khoá | (bảng trên) | T-005, T-006, T-010 | 🪟 | [ ] |
+| P1-B7 | Bước 7 phase 1: test theo bảng "AC theo phase", Mon duyệt → khoá | (bảng trên) | T-005, T-006, T-010 | 🪟 | [x] |
 | T-101 | `game_core` kiểu cơ bản: `Mark`, `Cell`, `BoardType` (`winLength`), `Move`, `GameResult` (sealed), `EndReason`, `MoveRejection` (data-model §1.1) | FR-002, NFR-006 | P1-B7 | 🪟 | [ ] |
 | T-102 | `GameState` bất biến + `play()` trả `MoveOutcome`; thứ tự kiểm tra `gameOver` → `outOfBounds` → `occupied`; `isInBounds` cho 3×3; không có API đi lại | FR-002 AC1, AC2, AC5, AC6 | T-101 | 🪟 | [ ] |
 | T-103 | `findWinLine` 4 hướng, hòa 3×3, `replay()`; chạy `win_cases.json` phần 3×3 | FR-002 AC3, AC4, FR-004 AC1 | T-102 | 🪟 | [ ] |
@@ -237,6 +237,11 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
    - **Mon đồng ý hướng đề xuất (2026-12-09):** thêm `material_ui` vào plan §4 và chuyển import trước `P1-B7`, để test phase 1 dùng widget Material từ package mới (chạy `dart fix --apply --code=migrate_design_widgets`).
    - Tạm thời: `lib/app/app.dart` có `// ignore_for_file: deprecated_member_use` để `flutter analyze` trong CI không đỏ; bỏ dòng này khi chuyển.
    - ✓ Bước 6 Analyze (2026-12-09): đã ghi vào `analysis.md`, cập nhật plan §4 và làm luôn T-010 (chuyển import, bỏ dòng `ignore_for_file`, bỏ `cupertino_icons` chưa được duyệt).
+
+3. **PR bước 7 đỏ theo thiết kế nhưng ruleset `main` bắt buộc check xanh (phát hiện ở `P1-B7`, PR #7).** Test bước 7 phải fail nên `analyze-and-test` luôn đỏ, ruleset không cho merge.
+   - **Quyết định (Mon, 2026-12-10):** thêm **Repository admin** vào Bypass list của ruleset `main`. Chỉ PR bước 7 (`Pn-B7`) được merge bằng bypass; PR `impl/*` và mọi PR khác phải xanh thật.
+   - Hệ quả: sau khi merge test một phase, `main` đỏ cho tới khi PR implement của phase đó merge.
+   - Test phase 1 cần thêm T-009 làm thật (3 test `Info.plist`); sửa `Info.plist` là sửa văn bản, làm được trên Windows ở bước 8.
 
 ## Nghi vấn về test
 
