@@ -157,7 +157,7 @@ Bước 7 không đọc file này, nên khi mở thread bước 7 của phase N,
 | T-508 | RPC `request_rematch`: cờ 2 bên, ai cầm X (người thua; hòa thì người đi sau), xoá nước ván cũ, `OPPONENT_LEFT` | FR-011 AC1–AC4 | T-507 | 🪟 | [x] |
 | T-509 | RPC `heartbeat` trả `presence_state`; mọi RPC cập nhật `last_seen_at`; `revoke`/`grant execute` đúng data-model §2.6 | FR-010 AC1, AC6–AC7 | T-507 | 🪟 | [x] |
 | T-510 | `0002_cron.sql`: `pg_cron`, `cleanup_stale_rooms()`, job mỗi phút, job dọn `cron.job_run_details` mỗi ngày; `0002_cron_down.sql` | FR-010 AC5–AC6 | T-509 | 🪟 | [x] |
-| T-511 | Áp dụng migration lên `ttt-test`, chạy `flutter test --tags server` tới khi xanh; rồi áp dụng lên `ttt-dev` | FR-008 – FR-011 | T-506, T-508, T-510, T-501 | 🪟🍎 | [ ] |
+| T-511 | Áp dụng migration lên `ttt-test`, chạy `flutter test --tags server` tới khi xanh; rồi áp dụng lên `ttt-dev` | FR-008 – FR-011 | T-506, T-508, T-510, T-501 | 🪟🍎 | [x] |
 | T-512 | Kiểu online phía app: `RoomRole`, `RoomStatus`, `RoomSnapshot`, `PresenceState`, `OnlineGameView`, `AppError` (mã lỗi → chữ tiếng Việt theo contracts §3); dựng từ JSON `room_state` | FR-008 AC3, AC9 | P5-B7 (∥ T-502…T-511) | 🪟 | [x] |
 | T-513 | `normalizeRoomCode`, `isValidRoomCode`, `validateDisplayName`, `displayNameLength` (grapheme qua `String.characters`); chạy `input_cases.json` | FR-008 AC6, AC8, NFR-007 | P5-B7 (∥ T-512) | 🪟 | [x] |
 | T-514 | `OnlineRepository` + `SupabaseOnlineRepository`: khởi tạo Supabase lười, `ensureSignedIn` ẩn danh, gọi 7 RPC, `fetchRoom`/`fetchMoves`, `watchRoom` (UPDATE dòng `rooms`), `closeRoomChannel`, `hasNetwork` (gọi thử có timeout). Chỉ module này import `supabase_flutter` | FR-008 AC5, AC7, NFR-002, NFR-004 | T-512, T-509 | 🪟 | [x] |
