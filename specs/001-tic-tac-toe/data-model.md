@@ -46,7 +46,7 @@ Quy tắc kết thúc:
 | Kiểu | Trường | Mặc định |
 |---|---|---|
 | `GameMode` | enum `vsAi`, `localTwoPlayer`, `online`. Khai báo ở `game_core` (để `sound` dùng cho `outcomeSound` mà không phụ thuộc `local_play`), `local_play` export lại | — |
-| `Difficulty` | enum `easy`, `medium`, `hard` | `medium` (FR-006 AC1) |
+| `Difficulty` | enum `easy`, `medium`, `hard`. Khai báo ở `ai` (để `createAi` dùng mà `ai` không phụ thuộc `local_play`), `local_play` export lại | `medium` (FR-006 AC1) |
 | `LocalGameConfig` | `mode`, `boardType`, `difficulty` (chỉ `vsAi`), `humanMark` (chỉ `vsAi`; `x` = người đi trước) | `humanMark = x` |
 | `LocalGameView` | `GameState state`, `bool inputLocked` (máy đang nghĩ), `bool aiThinking` | — |
 
@@ -189,3 +189,4 @@ Chỉ lưu tên hiển thị do người chơi nhập và UUID ẩn danh; bị x
 | 2026-12-08 | Thêm bảng `player_presence` (§2.3), bỏ `host_seen_at`/`guest_seen_at` khỏi `rooms`; thêm `PresenceState`, `opponentInRoom`, `exitedByTimeout`; tên đếm theo grapheme (client) và gần đúng grapheme (server); chuẩn hoá mã chỉ bỏ dấu cách và `-`; `ALREADY_IN_ROOM`; trạng thái phòng theo ngưỡng 64 s; không lưu ván/phòng trên máy; đánh số lại §2.4–2.7 | Spec v1.1: FR-004 AC6, FR-008 AC6, AC8, AC9, FR-010 AC1, AC5–AC8, FR-011 AC4 |
 | 2026-12-08 | Đối chiếu spec v1.2: không đổi bảng, cột hay quy tắc. Đếm tên gần đúng ở server (§2.4) và ngưỡng 64 s nay đúng chữ spec | Spec v1.2: FR-008 AC8 (D3), FR-010 AC6 (D2) |
 | 2026-12-10 | §1.3: `GameMode` khai báo ở `game_core` (`local_play` export lại). Không đổi trường hay giá trị | Converge phase 2: `sound` cần `GameMode` nhưng không được phụ thuộc `local_play` (plan §3.1) |
+| 2026-12-10 | §1.3: `Difficulty` khai báo ở `ai` (`local_play` export lại). Không đổi giá trị hay mặc định | Converge phase 3: `ai` không được phụ thuộc `local_play` (plan §3.1), khớp `test/helpers/ui_hooks_p3.dart` |
